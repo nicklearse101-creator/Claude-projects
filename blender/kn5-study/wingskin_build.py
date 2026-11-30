@@ -19,7 +19,7 @@ import shapely
 from shapely.geometry import Polygon, box
 
 Z_FRONT = float(os.environ.get('WS_ZFRONT', 1.70))      # the front corner's fan starts here (Kunos's column at z 1.70)
-Y_LEDGE = float(os.environ.get('WS_YLEDGE', 0.607))     # top of the ledge ahead of the arch
+Y_LEDGE = float(os.environ.get('WS_YLEDGE', 0.609))     # (30 Nov) the skin's bottom ahead of the arch = the ledge strip's top row
 TILT_MAX = 38.0                                          # skin vertices: normal within this of +x (the roll is steeper)
 
 
@@ -140,8 +140,19 @@ def edge_data(R, info, X, tilt):
     if info.get('B3') is not None:
         sh = info['B3'][::2].reshape(-1, 3)                  # (30 Nov) the same on the shoulder's final, fitted surface
     # the ledge's top ahead of the arch
-    lg = X[(X[:, 2] > 1.40) & (X[:, 2] < Z_FRONT + 0.02) & (X[:, 1] > Y_LEDGE - 0.004) & (X[:, 1] < Y_LEDGE + 0.002) & (tilt < 30)]
-    return np.r_[fl, Bp, sh, lg], dict(flare=len(fl), band=len(Bp), shoulder=len(sh), ledge=len(lg))
+    lg = np.zeros((0, 3))     # (30 Nov) the ledge strip's top row (Kunos's skin at Y_LEDGE) is the edge data now (nose)
+    nb = np.zeros((0, 3))
+    if os.path.exists(os.path.join(R, 'noseband/band_grid.npz')) and os.environ.get('WS_NOSE', '1') == '1':
+        # (30 Nov) the ledge strip ahead of the arch (frontband_build nose): its top edge (y 0.607),
+        # per station - fitted before it existed, the skin met it 0.4-1.7 mm off
+        Gn = np.load(os.path.join(R, 'noseband/band_grid.npz'))['grid']; rows_ = []
+        for g_ in Gn[::2]:
+            k_ = int(np.argmin(np.abs(g_[:, 1] - Y_LEDGE)))
+            # (clear of the flare's footprint and the lamp edge; the top node right on the ledge's top row)
+            # position only: the columns below lie across the ledge's soft crease (their slope fought the skin's)
+            if 1.48 < g_[k_, 2] < 1.71 and abs(g_[k_, 1] - Y_LEDGE) < 1.5e-3: rows_.append(g_[[k_]])
+        if rows_: nb = np.concatenate(rows_)
+    return np.r_[fl, Bp, sh, lg, nb], dict(flare=len(fl), band=len(Bp), shoulder=len(sh), ledge=len(lg), nose=len(nb))
 
 
 def normal_field(car, P, step=0.006):

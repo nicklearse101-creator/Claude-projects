@@ -66,6 +66,13 @@ if [ "$what" = wingband ] || [ "$what" = all ]; then
   PF_IN="$(cygpath -w $R/wingband)" ./fcrun.sh panel_fit_freecad.py >> $R/wingband.log 2>&1 && python pack_build.py $R/wingband $R/wingband/build.npz >> $R/wingband.log
   echo "wingband: $(FB_SIDE=wing python frontband_score.py $C $R/wingband/build.npz | head -1)"
 fi
+if [ "$what" = noseband ] || [ "$what" = all ]; then
+  # the wing's LEDGE strip ahead of the front arch (frontband_build.py nose side, 30 Nov): Kunos's rows along the car
+  # (crease rows merged), lofted, refitted to Kunos's vertices + normal field (corner_fit.fit_surface), flare cut out
+  FB_FLARE=$R/flare/flare_grid.npz FB_SIDE=nose python frontband_build.py $C $R/noseband > $R/noseband.log 2>&1
+  PF_IN="$(cygpath -w $R/noseband)" ./fcrun.sh panel_fit_freecad.py >> $R/noseband.log 2>&1 && python pack_build.py $R/noseband $R/noseband/build.npz >> $R/noseband.log
+  grep -E "^surface fit" $R/noseband.log | cut -c1-160 | sed 's/^/noseband: /'
+fi
 if [ "$what" = wingskin ] || [ "$what" = all ]; then
   # the wing's side skin (wingskin_build.py, 27 Nov): one height field x(z, y) fitted to Kunos's skin vertices + its
   # interpolated normal field, edge data from the flare / band / shoulder (needs those built first)

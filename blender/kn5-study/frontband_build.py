@@ -35,6 +35,12 @@ SIDES = dict(rear=dict(name='fband', zwin=(-1.2, -0.3), zc=-0.5, keep=-1.0, prob
 # 'flat' (wing): the side skin behind the front arch is ONE Kunos piece with the arch FLARE (15-30 mm proud, rows jump
 # out at z 0.80-0.86) - the band = only the triangles on the flat profile: every vertex within FB_FLAT_TOL of x(y),
 # the profile taken from Kunos's vertices in the clearly flat stretch z flat[0]..flat[1]
+# 'nose' (30 Nov): the front wing's LEDGE strip AHEAD of the front arch (piece 0 below the skin's bottom edge y 0.607,
+# flare -> the headlamp opening's rear edge z 1.7175): rows straight along the car - 0.5985 / 0.5971 / 0.5957 (a soft
+# crease), 0.5761, then the round under 0.5700 / 0.5682
+# Top row = Kunos's skin surface at y 0.609 (the skin's bottom edge there); a vertex 'row' at the top line is skin
+# vertices from higher up with their y capped (rearband's clamp) - left out
+SIDES['nose'] = dict(name='nband', zwin=(1.40, 1.75), zc=1.80, keep=-1.0, probe=(0.725, 0.585, 1.60), ytop=0.609)
 SIDE = os.environ.get('FB_SIDE', 'rear')
 
 
@@ -125,19 +131,29 @@ def rows_of(car, verbose=True):
         z = r[:, 0] + SIDES[SIDE]['zwin'][0]; x = r[:, 2] + 0.78; y = r[:, 1]
         if len(r) == 2 and np.ptp(x) > 1e-3: continue                     # a diagonal pair at the ledge's end: not a row
         if np.median(y) > SIDES[SIDE].get('ytop', RB.Y_TOP) + 1e-3: continue
-        if SIDES[SIDE].get('ytop') and os.environ.get('FB_TOPROW', '1') == '1' and np.median(y) > 0.641: continue   # (wing) above the ridge: the top row is Kunos's skin (below); vertex 'rows' there link two heights (0.650-0.676)   # (wing) a 'row' wandering in height (0.650-0.676: vertices of two heights linked) - not a row
+        if SIDE == 'nose' and np.median(y) > SIDES[SIDE]['ytop'] - 3e-4: continue   # (nose) skin vertices from higher up, their y capped at ytop: not a row (it sat 9 mm inside the skin)
+        if SIDE == 'wing' and os.environ.get('FB_TOPROW', '1') == '1' and np.median(y) > 0.641: continue   # (wing) above the ridge: the top row is Kunos's skin (below); vertex 'rows' there link two heights (0.650-0.676)   # (wing) a 'row' wandering in height (0.650-0.676: vertices of two heights linked) - not a row
         n = int(np.clip(np.ptp(z) / 0.08, 1, 6))
         if os.environ.get('FB_ROWFIT', 'interp') == 'interp' and len(r) >= 2:
             # through the row's vertices (straight between them, as Kunos's edges; ends held): the rows ARE straight
             # lines along the car except where the cove turns out into the arch edge over its last 17 mm (x 767 ->
             # 773) - a fair spline (and its outlier rejection) dropped that turn: 6 mm off
             o = np.argsort(z); zq, xq, yq = z[o], x[o], y[o]
+            if SIDE == 'nose' and os.environ.get('FB_FLARE') and os.path.exists(os.environ['FB_FLARE']):
+                # (nose, 30 Nov) the rows' rear vertices on the arch flare (15-30 mm proud: x 785 -> 750) are the flare's:
+                # left out, the row carries on flat past its last own vertex (trimmed on the flare's edge)
+                sys.path.append(r'D:\ClaudeData\pylibs')
+                import shapely
+                from shapely.geometry import Polygon
+                fp_ = Polygon(np.load(os.environ['FB_FLARE'])['foot']).buffer(0.002)
+                on_ = shapely.contains_xy(fp_, zq, yq)
+                if (~on_).sum() >= 2: zq, xq, yq = zq[~on_], xq[~on_], yq[~on_]
             if SIDES[SIDE].get('end') and os.environ.get('FB_END', '1') == '1':
                 # (wing) the groove's rows end ON the end line B-C-A: vertices past it are the end face's own corners
                 # (604: 905.2 mm, 1 mm proud) - in the row they kinked it (a streak down the flank)
                 past = end_past(zq, yq)
                 if past.any() and (~past).sum() >= 2: zq, xq, yq = zq[~past], xq[~past], yq[~past]
-            if SIDES[SIDE].get('ytop') and os.environ.get('FB_ROWEXT', '1') == '1' and 0.45 < np.median(y) < 0.574:
+            if SIDE == 'wing' and os.environ.get('FB_ROWEXT', '1') == '1' and 0.45 < np.median(y) < 0.574:
                 # (wing) a row stopping short of the band's front edge (below the lower ridge, near the arch): on over
                 # the band's OWN Kunos triangles at its height, 8 mm steps, until they end (carried flat it sat 1.4 mm in)
                 ze = np.arange(zq[-1] + 0.008, 1.1, 0.008); xe = x_on(V, B, np.full(len(ze), np.median(y)), ze)
@@ -166,16 +182,38 @@ def rows_of(car, verbose=True):
             nn = int(os.environ.get('FB_ROWN', 0)) or int(np.clip(len(r), 4, 10))
             fx = PF.fit_func(z, x, dom, tol=0.1e-3, nmax=nn); fy = PF.fit_func(z, y, dom, tol=0.1e-3, nmax=nn)
         out.append((float(np.median(y)), fx, fy, len(r), (float(z.min()), float(z.max()))))
-    if SIDES[SIDE].get('ytop') and os.environ.get('FB_TOPROW', '1') == '1':
+    if SIDE in ('wing', 'nose') and os.environ.get('FB_TOPROW', '1') == '1':
         # (wing, 26 Nov) the top edge row: Kunos's own surface at y = ytop (big flat triangles above the ridge), every
         # 10 mm over the ridge rows' length - the band's top edge then lies ON Kunos's skin
         yt = SIDES[SIDE]['ytop']; zz = np.arange(SIDES[SIDE]['zwin'][0], SIDES[SIDE]['zwin'][1], 0.01)
         xx = x_on(V, F, np.full(len(zz), yt), zz)
         ok = np.isfinite(xx) & (xx > 0.7)
+        if SIDE == 'nose' and os.environ.get('FB_FLARE') and os.path.exists(os.environ['FB_FLARE']):
+            sys.path.append(r'D:\ClaudeData\pylibs'); import shapely
+            from shapely.geometry import Polygon
+            ok &= ~shapely.contains_xy(Polygon(np.load(os.environ['FB_FLARE'])['foot']).buffer(0.002), zz, np.full(len(zz), yt))   # (not the flare)
         if ok.sum() >= 3:
             out.append((yt, ('i', zz[ok], xx[ok]), ('c', yt), int(ok.sum()), (float(zz[ok].min()), float(zz[ok].max()))))
             print(f'top row: Kunos skin at y {yt:.3f}, z {zz[ok].min():.2f}..{zz[ok].max():.2f}', flush=True)
     out.sort(key=lambda t: t[0])
+    if SIDE == 'nose' and os.environ.get('FB_MERGE', '1') == '1':
+        # (nose, 30 Nov) the soft crease is three rows 1.4 mm apart (0.5985 / 0.5971 / 0.5957 at the lamp edge, an 11 deg
+        # turn): the loft through them rang (a double line in grey; Kunos's own shading shows one soft line) - rows closer
+        # than 3 mm at mid-length are merged into their mean row
+        zm = 0.5 * sum(SIDES[SIDE]['zwin']); grp = [[out[0]]]
+        for r_ in out[1:]:
+            a_, b_ = grp[-1][-1], r_
+            d_ = np.hypot(ev(a_[1], zm)[0] - ev(b_[1], zm)[0], ev(a_[2], zm)[0] - ev(b_[2], zm)[0])
+            if d_ < 0.003 and 0.590 < a_[0] < 0.606 and 0.590 < b_[0] < 0.606: grp[-1].append(r_)   # (the crease rows only)
+            else: grp.append([r_])
+        out2 = []
+        for g_ in grp:
+            if len(g_) == 1: out2.append(g_[0]); continue
+            z0_, z1_ = min(t[4][0] for t in g_), max(t[4][1] for t in g_); zz_ = np.linspace(z0_, z1_, 60)
+            xm = np.mean([ev(t[1], zz_) for t in g_], 0); ym = np.mean([ev(t[2], zz_) for t in g_], 0)
+            out2.append((float(np.median(ym)), ('i', zz_, xm), ('i', zz_, ym), sum(t[3] for t in g_), (z0_, z1_)))
+        if len(out2) < len(out): print(f'rows merged (< 3 mm apart): {len(out)} -> {len(out2)}', flush=True)
+        out = out2
     if verbose:
         print(f'rows: {len(out)} (' + ', '.join(f'{t[0] * 1e3:.0f}' for t in out) + ')', flush=True)
     return out
@@ -234,6 +272,9 @@ def x_on(V, B, y, z):
     return out
 
 
+NOSE_POLY = [None]
+
+
 def ev(f, z):
     z = np.atleast_1d(np.asarray(z, float))
     if isinstance(f, tuple) and f[0] == 'i': return np.interp(z, f[1], f[2])
@@ -258,6 +299,16 @@ def build(car, out):
         E = END['band3d']
     # the ledge (its own Kunos pieces, the quarter's) sits in a hole of this mesh: cut it out, so the ledge's edge strips
     # meet this band's real edge (they ran past under it: white slivers at the ledge's rear end)
+    if END is None and os.environ.get('FB_FLARE') and os.path.exists(os.environ['FB_FLARE']):
+        # (30 Nov, nose) the arch flare owns its outer round down to the bumper line: its footprint cut out of the outline
+        sys.path.append(r'D:\ClaudeData\pylibs')
+        from shapely.geometry import Polygon
+        from shapely import make_valid
+        foot = make_valid(Polygon(np.load(os.environ['FB_FLARE'])['foot']))
+        Pb = make_valid(Polygon(E[:, [2, 1]])).difference(foot); Pb = max(getattr(Pb, 'geoms', [Pb]), key=lambda q: q.area)
+        zb, yb = np.array(Pb.exterior.coords).T
+        E = clean(np.c_[np.full(len(zb) - 1, 0.72), yb[:-1], zb[:-1]], step=0.003); NOSE_POLY[0] = np.array(Pb.exterior.coords)
+        print(f'flare footprint cut out of the outline: {len(E)} points', flush=True)
     HL = outline(Vb, Fb, holes=True) if os.environ.get('FB_HOLES', '1') == '1' else []
     print(f'outline {len(E)} points, {len(HL)} holes ' + str([len(h) for h in HL]), flush=True)
     z0, z1 = E[:, 2].min() - 0.03, E[:, 2].max() + 0.03                  # stations past the region both ends
@@ -267,7 +318,7 @@ def build(car, out):
     FLAT = []
     Pm = prof(0.5 * (z0 + z1)); seg = np.linalg.norm(np.diff(Pm, axis=0), axis=1)
     ncol = np.maximum(1, np.ceil(seg / float(os.environ.get('FB_DS', 0.006))).astype(int))
-    if SIDES[SIDE].get('ytop') and os.environ.get('FB_TOPROW', '1') == '1':
+    if SIDE == 'wing' and os.environ.get('FB_TOPROW', '1') == '1':
         # (wing) the straight span above the ridge sampled as finely as the ridge (1.5 mm): coarse columns next to the
         # ridge's 1-2 mm rows made the surface ring 1.4 mm proud there
         # the groove's flanks too: each a flat Kunos facet between tight ridge / bottom rows (1-2 mm apart) - a long span
@@ -280,8 +331,20 @@ def build(car, out):
     G = []
     for z in zs:
         Q = prof(z)
-        C = RB.catmull_rom(Q, 24)                                         # 24 samples per segment, rows included
-        if SIDES[SIDE].get('ytop') and os.environ.get('FB_TOPROW', '1') == '1':
+        if SIDE == 'nose' and os.environ.get('FB_FACETS', '1') == '1':
+            # (nose, 30 Nov) Kunos's ledge = flat facets between its rows with rounded corners (flare_build.rounded_profile):
+            # a Catmull-Rom through the rows bowed the long flat facet (576 -> crease, 24 mm) into a barrel
+            import flare_build as FLB
+            Cr_, ci_ = FLB.rounded_profile(np.c_[Q[:, 1], Q[:, 0]], n=24)
+            C = []
+            for k_ in range(len(Q) - 1):
+                S_ = Cr_[ci_[k_]:ci_[k_ + 1] + 1]; a_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(S_, axis=0), axis=1))]
+                t_ = np.linspace(0, a_[-1], 25)[:-1] if k_ < len(Q) - 2 else np.linspace(0, a_[-1], 25)
+                C += [np.c_[np.interp(t_, a_, S_[:, 1]), np.interp(t_, a_, S_[:, 0]), np.full(len(t_), z)]]
+            C = np.concatenate(C)
+        else:
+            C = RB.catmull_rom(Q, 24)                                     # 24 samples per segment, rows included
+        if SIDE == 'wing' and os.environ.get('FB_TOPROW', '1') == '1':
             # (wing) ridge -> top row: Kunos's flat facet, a straight span (the curve through the tight ridge rows
             # overshot it by 1.3 mm: a second ridge above the groove)
             for k_ in FLAT:
@@ -299,7 +362,16 @@ def build(car, out):
         Gz = np.r_[[Gz[0] + tb / np.linalg.norm(tb) * EXT], Gz, [Gz[-1] + tt / np.linalg.norm(tt) * EXT]]
         G.append(Gz)
     G = np.array(G)
-    if END is not None:
+    if SIDE == 'nose' and os.environ.get('FB_NFIT', '1') == '1':
+        # (nose, 30 Nov) the grid refitted as ONE smooth surface to Kunos's vertices + its interpolated normal field
+        # (corner_fit.fit_surface, as the wing's front corner): through the rows alone it shaded in bands
+        import corner_fit as CF
+        V_, F_, N_, B_ = candidates(car, nowall=True)
+        Xk = np.unique(V_[np.unique(B_)], axis=0)
+        ns_, nc_ = G.shape[:2]
+        G = CF.fit_surface(G, 0, ns_, V_, B_, N_, Xk, mu=max(6, ns_ // int(os.environ.get('FB_MU_DIV', 2))), mv=max(5, nc_ // 2), back=0,
+                           w_vert=float(os.environ.get('FB_W_VERT', 3.0)), w_norm=float(os.environ.get('FB_W_NORM', 0.02)), lam=float(os.environ.get('FB_LAM', 0.02)), w_off=float(os.environ.get('FB_W_OFF', 1.0)))
+    if END is not None or NOSE_POLY[0] is not None:
         # the trim points' x ON the grid surface (FreeCAD maps them to (u, v) by projection: 9 mm off in the groove they
         # would slide along it)
         ns, nc = G.shape[:2]; ii = np.arange(ns * nc).reshape(ns, nc)
@@ -315,7 +387,7 @@ def build(car, out):
                 trim=(E * 1000).tolist(), trim_any=True, tess=float(os.environ.get('FB_TESS', 0.01 if SIDES[SIDE].get('ytop') else 0.05)), holes=[(H * 1000).tolist() for H in HL], frame=[[0, 0, 0], [0, 0, 1], [0, 1, 0], [1.0, 0, 0]])]
     os.makedirs(out, exist_ok=True)
     json.dump(res, open(os.path.join(out, 'panels_fit.json'), 'w'))
-    np.savez(os.path.join(out, 'band_grid.npz'), grid=G, outline=E, **({'end_band': END['band'], 'end_wing': END['wing'], 'end_ABC': np.array([SIDES[SIDE]['end'][k] for k in 'ABC'])} if END is not None else {}), **{f'hole{i}': H for i, H in enumerate(HL)})
+    np.savez(os.path.join(out, 'band_grid.npz'), grid=G, outline=E, **({'end_band': END['band'], 'end_wing': END['wing'], 'end_ABC': np.array([SIDES[SIDE]['end'][k] for k in 'ABC'])} if END is not None else {}), **({'poly': NOSE_POLY[0]} if NOSE_POLY[0] is not None else {}), **{f'hole{i}': H for i, H in enumerate(HL)})
     print('saved', os.path.join(out, 'panels_fit.json'))
 
 

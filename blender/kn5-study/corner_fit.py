@@ -185,7 +185,7 @@ def smooth_ls(G, i0, i1, mu, mv, lam=0.02, keep_cols=(0,), back=6, verbose=True)
     return G2
 
 
-def fit_surface(G, i0, i1, kV, kF, kN, Xk, mu, mv, valid=None, pin=None, back=6, w_node=0.1, w_vert=1.0, w_norm=1.0, lam=0.02, w_tan=1.0, keep_fold=0,
+def fit_surface(G, i0, i1, kV, kF, kN, Xk, mu, mv, valid=None, pin=None, back=6, w_node=0.1, w_vert=1.0, w_norm=1.0, lam=0.02, w_tan=1.0, keep_fold=0, w_off=0.0,
                 maxdist=0.003, verbose=True):
     """(30 Nov) the grid's region (stations i0-back .. i1-1) replaced by ONE smooth tensor cubic B-spline S(i, j) (mu x mv
     control points in 3D over station / column index), a single linear least-squares solve:
@@ -225,12 +225,16 @@ def fit_surface(G, i0, i1, kV, kF, kN, Xk, mu, mv, valid=None, pin=None, back=6,
     if pin is not None: hold |= pin[lo:i1]
     # nodes held ALONG the surface (w_tan: the normal rows alone are met by a shrinking surface - it collapsed) and
     # weakly along their normal (w_node: free to follow the vertices / normals); held nodes strongly in all directions
+    # nodes OFF Kunos's surface (extensions past the outline, overruns under a neighbour): no data there - held along
+    # their normal too (w_off), else they drifted up to 18 mm and bent the kept surface at the trim line
+    Nk, dk = interp_normals(R.reshape(-1, 3), kV, kF, kN)
     nR, SuR, _ = node_normals(R); nR = nR.reshape(-1, 3); t1 = SuR.reshape(-1, 3); t1 = t1 - (t1 * nR).sum(1)[:, None] * nR
     t1 /= np.maximum(np.linalg.norm(t1, axis=1), 1e-12)[:, None]; t2 = np.cross(nR, t1)
     Rf = R.reshape(-1, 3); hw = np.where(hold.ravel(), 30.0, 1.0)
     for dvec, w0 in ((t1, w_tan), (t2, w_tan), (nR, w_node)):
         w_ = np.maximum(w0, 0) * hw if w0 > 0 else hw * 0
         w_ = np.where(hold.ravel(), 30.0, w0)
+        if w_off and dvec is nR: w_ = np.where(dk > maxdist, np.maximum(w_, w_off), w_)
         A_list.append(np.concatenate([D0 * (dvec[:, c] * w_)[:, None] for c in range(3)], axis=1)); b_list.append((Rf * dvec).sum(1) * w_)
     # Kunos vertices at their grid (i, j)
     tree = cKDTree(R.reshape(-1, 3)); VI, VJ, VX = [], [], []
@@ -249,8 +253,8 @@ def fit_surface(G, i0, i1, kV, kF, kN, Xk, mu, mv, valid=None, pin=None, back=6,
     VX = np.array(VX); DV = design(np.array(VI), np.array(VJ))
     add_xyz(DV, VX, w_vert)
     # normals: S_i . Nk = 0, S_j . Nk = 0 at the face's nodes (couples the coordinates)
-    Nk, dk = interp_normals(R.reshape(-1, 3), kV, kF, kN)
     n0 = node_normals(R)[0].reshape(-1, 3)
+    if np.median((n0 * Nk).sum(1)) < 0: n0 = -n0                # (the grid's own orientation: columns may run either way)
     use = (dk < maxdist) & ((n0 * Nk).sum(1) > 0.5)
     if valid is not None: use &= valid[lo:i1].ravel()
     Su = np.linalg.norm(np.gradient(R, axis=0), axis=-1).ravel(); Sv = np.linalg.norm(np.gradient(R, axis=1), axis=-1).ravel()
@@ -274,7 +278,7 @@ def fit_surface(G, i0, i1, kV, kF, kN, Xk, mu, mv, valid=None, pin=None, back=6,
     G2 = G.copy(); G2[lo:i1] = out
     if verbose:
         ev = np.linalg.norm(ev3(DV) - VX, axis=1) * 1e3
-        n2 = node_normals(out)[0].reshape(-1, 3)
+        n2 = node_normals(out)[0].reshape(-1, 3); n2 *= np.sign(np.median((n2 * Nk).sum(1))) or 1.0
         a0 = np.degrees(np.arccos(np.clip((n0 * Nk).sum(1), -1, 1)))[use]; a1 = np.degrees(np.arccos(np.clip((n2 * Nk).sum(1), -1, 1)))[use]
         mv_ = np.linalg.norm(out - R, axis=-1) * 1e3
         print(f'surface fit: {ns} x {nc} nodes -> {mu} x {mv} controls; Kunos vertices {len(VX)} off median {np.median(ev):.2f} max {ev.max():.2f} mm; '

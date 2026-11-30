@@ -23,6 +23,7 @@ PARTS = {
     'flare': ['flare/build.npz'],
     'wingskin': ['wingskin/build.npz'],
     'shoulder': ['shoulder/build.npz'],
+    'noseband': ['noseband/build.npz'],
     'frontbumper': ['frontbumper/build.npz'],
     'rearbumper': ['rearbumper/build.npz'],
 }
@@ -136,6 +137,20 @@ def main():
                 if mv.any(): N[mv] = vnormals(P, F)[mv]
                 _, _, _, N = WE.feather(P0_, F, poly, Ps_, Fs_, xmin=0.5, N=N, Nb=Ns_)
                 print(f'wing: {n_in} triangles under the skin dropped, {n_x} split on its outline; {n_f} vertices feathered onto its edge (steps up to {dmax * 1e3:.2f} mm closed)')
+            if os.path.exists(os.path.join(R, 'noseband/band_grid.npz')) and os.path.exists(os.path.join(R, 'noseband/build.npz')) and os.environ.get('ASM_NOSE', '1') == '1':
+                # (30 Nov) the ledge strip ahead of the front arch (frontband_build.py nose side): the wing cut exactly on
+                # its side-view outline and feathered onto its edge, as for the skin
+                import wingend as WE
+                bgn = np.load(os.path.join(R, 'noseband/band_grid.npz'))
+                if 'poly' in bgn.files:
+                    poly = bgn['poly']; Pn_, Fn_, Nn_ = load_any(os.path.join(R, 'noseband/build.npz'))
+                    if (np.linalg.norm(Nn_, axis=1) < 0.5).any(): Nn_ = vnormals(Pn_, Fn_)
+                    P, F, N, n_in, n_x = WE.clip_mesh(P, F, N, poly, xmin=0.5)
+                    P0_ = P; P, n_f, dmax, _ = WE.feather(P, F, poly, Pn_, Fn_, xmin=0.5)
+                    mv = np.abs(P[:, 0] - P0_[:, 0]) > 0
+                    if mv.any(): N[mv] = vnormals(P, F)[mv]
+                    _, _, _, N = WE.feather(P0_, F, poly, Pn_, Fn_, xmin=0.5, N=N, Nb=Nn_)
+                    print(f'wing: {n_in} triangles under the nose ledge dropped, {n_x} split on its outline; {n_f} vertices feathered onto its edge (steps up to {dmax * 1e3:.2f} mm closed)')
             if E is None: pass
             else:
              iv = inside(E[:, [2, 1]], P[:, [2, 1]]) & (P[:, 0] > 0.6)
