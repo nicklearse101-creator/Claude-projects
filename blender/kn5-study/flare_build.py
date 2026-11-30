@@ -19,7 +19,7 @@ import panel_fit as PF
 BOX = dict(x=0.5, z=(0.62, 1.8), y=0.15)                 # the left front wing (GEO_body)
 INNER = (float(os.environ.get('FL_INLO', 0.008)), 0.045)                                   # d bands of the inner / outer round's rows (m)
 OUTER = (0.045, 0.082)
-A_RANGE = tuple(float(v) for v in os.environ.get('FL_A', '0.006,0.805').split(','))   # stations (m along the edge)
+A_RANGE = tuple(float(v) for v in os.environ.get('FL_A', '0.016,0.805').split(','))   # stations (m along the edge); (30 Nov) from 0.016: ahead of it the rows converge into the bumper-line corner and Kunos's front is a ramp the flare's profile missed by 2-4 mm - the ledge strip + skin (fitted to Kunos vertices + normals) cover it
 
 
 def region(car):

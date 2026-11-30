@@ -876,6 +876,35 @@ def build(car, out, which='rear'):
     a_all = np.r_[-a_l[::-1], a_l[1:]]
     G = fsm(a_all); G = (G + (G * MIR)[::-1]) / 2
     print(f'grid {G.shape[0]} rows x {G.shape[1]}: smoothing lambda {lam:.0e}, normal rms {nrms*1e3:.3f} max {nmax_*1e3:.2f} mm', flush=True)
+    if os.environ.get('BB_NFIT', '1' if sp.get('nfit') else '0') == '1':
+        # (30 Nov) each band face refitted as ONE smooth surface to Kunos's vertices + its interpolated normal field
+        # (corner_fit.fit_surface, as the wing's front corner / ledge): sections through the low-poly pieces left
+        # lengthwise streaks and lumps round the corner (Kunos's vertices wobble about the fair surface its normals show).
+        # The band's two edge columns (the crease rows it shares with its neighbours) are held: the lines stay crisp.
+        import corner_fit as CF
+        c0f = np.cumsum([0] + [n - 1 for n in ncol])
+        for k, b in enumerate(bands):
+            if ncol[k] < 5: continue                      # (a 3-column lip: nothing to fair across, too narrow for the fit)
+            if str(b) not in os.environ.get('BB_NF_BANDS', '0').split(','): continue   # (30 Nov) the face (r0) only: the top
+            # band's lip step (5.6 mm across 4 columns, Kunos normals averaged round it) folded 2.6 mm under the fit
+            cols = slice(c0f[k], c0f[k] + ncol[k]); Gk = G[:, cols].copy()
+            # only Kunos triangles ON the band's face: within 4 mm of the swept grid and facing its way (within 30 deg) -
+            # the piece also holds recess walls and opening edges, which fought the fit
+            from scipy.spatial import cKDTree
+            Fb_ = pcs[b]; Tb = V[Fb_]; cb = Tb.mean(1); nb_ = np.cross(Tb[:, 1] - Tb[:, 0], Tb[:, 2] - Tb[:, 0]); nb_ /= np.maximum(np.linalg.norm(nb_, axis=1), 1e-15)[:, None]
+            ng = CF.node_normals(Gk)[0].reshape(-1, 3); dd_, ii_ = cKDTree(Gk.reshape(-1, 3)).query(cb)
+            on_ = (dd_ < float(os.environ.get('BB_NF_DIST', 0.004)) * 3) & (np.abs((nb_ * ng[ii_]).sum(1)) > np.cos(np.radians(30)))
+            Fb_ = Fb_[on_]
+            Xk = np.unique(V[np.unique(Fb_)], axis=0)
+            print(f'{on_.sum()} of {len(on_)} piece triangles on the face; ', end='', flush=True)
+            pin = np.zeros(Gk.shape[:2], bool); pin[:, 0] = True; pin[:, -1] = True
+            mu = max(6, int(Gk.shape[0] / float(os.environ.get('BB_NF_U', 2.0)))); mv = max(4, int(Gk.shape[1] / float(os.environ.get('BB_NF_V', 1.0))))
+            print(f'band r{b}: ', end='', flush=True)
+            Gk = CF.fit_surface(Gk, 0, len(Gk), V, Fb_, N, Xk, mu=mu, mv=mv, pin=pin, back=0,
+                                w_vert=float(os.environ.get('BB_W_VERT', 3.0)), w_norm=float(os.environ.get('BB_W_NORM', 0.02)),
+                                lam=float(os.environ.get('BB_NF_LAM', 0.02)), w_off=1.0, crease_deg=float(os.environ.get('BB_CREASE', 25.0)), grid_turn_deg=float(os.environ.get('BB_TURN', 0.0)))
+            G[:, cols] = Gk
+        G = (G + (G * MIR)[::-1]) / 2                     # symmetric again
     res = []
     nr = len(G); c0_ = np.cumsum([0] + [n - 1 for n in ncol])
     for k, b in enumerate(bands):

@@ -185,7 +185,7 @@ def smooth_ls(G, i0, i1, mu, mv, lam=0.02, keep_cols=(0,), back=6, verbose=True)
     return G2
 
 
-def fit_surface(G, i0, i1, kV, kF, kN, Xk, mu, mv, valid=None, pin=None, back=6, w_node=0.1, w_vert=1.0, w_norm=1.0, lam=0.02, w_tan=1.0, keep_fold=0, w_off=0.0,
+def fit_surface(G, i0, i1, kV, kF, kN, Xk, mu, mv, valid=None, pin=None, back=6, w_node=0.1, w_vert=1.0, w_norm=1.0, lam=0.02, w_tan=1.0, keep_fold=0, w_off=0.0, maxdist_n=0.0, crease_deg=0.0, grid_turn_deg=0.0,
                 maxdist=0.003, verbose=True):
     """(30 Nov) the grid's region (stations i0-back .. i1-1) replaced by ONE smooth tensor cubic B-spline S(i, j) (mu x mv
     control points in 3D over station / column index), a single linear least-squares solve:
@@ -223,6 +223,16 @@ def fit_surface(G, i0, i1, kV, kF, kN, Xk, mu, mv, valid=None, pin=None, back=6,
     D0 = design(ii, jj)
     hold = np.zeros((ns, nc), bool); hold[:2] = True
     if pin is not None: hold |= pin[lo:i1]
+    corner = np.zeros((ns, nc), bool)
+    if grid_turn_deg:
+        # (30 Nov) the grid's own tight corners (its profile turns over grid_turn_deg from one column to the next: a small
+        # step / lip): held as built, no normal data there - Kunos's normals are averaged round such steps and pushed
+        # the fit 2.6 mm out (a fold in the bumper's top lip)
+        dv = np.diff(R, axis=1); dv /= np.maximum(np.linalg.norm(dv, axis=-1, keepdims=True), 1e-12)
+        tj = np.degrees(np.arccos(np.clip((dv[:, 1:] * dv[:, :-1]).sum(-1), -1, 1)))
+        corner[:, 1:-1] = tj > grid_turn_deg
+        c_ = corner.copy(); corner[:, :-1] |= c_[:, 1:]; corner[:, 1:] |= c_[:, :-1]     # and the nodes either side
+        hold |= corner
     # nodes held ALONG the surface (w_tan: the normal rows alone are met by a shrinking surface - it collapsed) and
     # weakly along their normal (w_node: free to follow the vertices / normals); held nodes strongly in all directions
     # nodes OFF Kunos's surface (extensions past the outline, overruns under a neighbour): no data there - held along
@@ -234,7 +244,7 @@ def fit_surface(G, i0, i1, kV, kF, kN, Xk, mu, mv, valid=None, pin=None, back=6,
     for dvec, w0 in ((t1, w_tan), (t2, w_tan), (nR, w_node)):
         w_ = np.maximum(w0, 0) * hw if w0 > 0 else hw * 0
         w_ = np.where(hold.ravel(), 30.0, w0)
-        if w_off and dvec is nR: w_ = np.where(dk > maxdist, np.maximum(w_, w_off), w_)
+        if w_off and dvec is nR: w_ = np.where(dk >= 0.5, np.maximum(w_, w_off), w_)   # (dk 1.0 = over no Kunos triangle: outside its surface)
         A_list.append(np.concatenate([D0 * (dvec[:, c] * w_)[:, None] for c in range(3)], axis=1)); b_list.append((Rf * dvec).sum(1) * w_)
     # Kunos vertices at their grid (i, j)
     tree = cKDTree(R.reshape(-1, 3)); VI, VJ, VX = [], [], []
@@ -255,8 +265,16 @@ def fit_surface(G, i0, i1, kV, kF, kN, Xk, mu, mv, valid=None, pin=None, back=6,
     # normals: S_i . Nk = 0, S_j . Nk = 0 at the face's nodes (couples the coordinates)
     n0 = node_normals(R)[0].reshape(-1, 3)
     if np.median((n0 * Nk).sum(1)) < 0: n0 = -n0                # (the grid's own orientation: columns may run either way)
-    use = (dk < maxdist) & ((n0 * Nk).sum(1) > 0.5)
+    use = (dk < (maxdist_n or maxdist)) & ((n0 * Nk).sum(1) > 0.5)   # maxdist_n: nodes this deep off Kunos still take its normals (they are over its surface)
     if valid is not None: use &= valid[lo:i1].ravel()
+    use &= ~corner.ravel()
+    if crease_deg:
+        # nodes at a CREASE in Kunos's normal field (its vertex normals there are averaged across the crease - not the
+        # surface's): left out of the normal rows - the angle to the next node along the columns over crease_deg
+        Nk3 = Nk.reshape(ns, nc, 3); cr = np.zeros((ns, nc), bool)
+        dj = np.degrees(np.arccos(np.clip((Nk3[:, 1:] * Nk3[:, :-1]).sum(-1), -1, 1))) > crease_deg
+        cr[:, 1:] |= dj; cr[:, :-1] |= dj
+        use &= ~cr.ravel()
     Su = np.linalg.norm(np.gradient(R, axis=0), axis=-1).ravel(); Sv = np.linalg.norm(np.gradient(R, axis=1), axis=-1).ravel()
     NU = Nk[use]
     for D_, L_ in ((design(ii[use], jj[use], di=1), Su[use]), (design(ii[use], jj[use], dj=1), Sv[use])):
@@ -271,6 +289,7 @@ def fit_surface(G, i0, i1, kV, kF, kN, Xk, mu, mv, valid=None, pin=None, back=6,
     f = np.clip(np.arange(ns) / max(back, 1), 0, 1)[:, None, None]
     out = R * (1 - f) + S * f
     if pin is not None: out[pin[lo:i1]] = R[pin[lo:i1]]
+    if grid_turn_deg: out[corner] = R[corner]
     if keep_fold:
         # the gap-side fold (the first columns: a 135 deg turn within ~3 mm) is beyond the spline's reach: the grid's own
         # nodes kept there, blended to the fit over keep_fold columns (it drifted 0.5-1 mm off Kunos along the gap edge)

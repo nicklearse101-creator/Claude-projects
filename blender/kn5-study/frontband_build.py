@@ -148,6 +148,19 @@ def rows_of(car, verbose=True):
                 fp_ = Polygon(np.load(os.environ['FB_FLARE'])['foot']).buffer(0.002)
                 on_ = shapely.contains_xy(fp_, zq, yq)
                 if (~on_).sum() >= 2: zq, xq, yq = zq[~on_], xq[~on_], yq[~on_]
+            if SIDE == 'nose' and os.environ.get('FB_ROWBACK', '0') == '1' and len(zq) >= 1:
+                # (nose, 30 Nov; OFF - worse: the ramp is the flare carrying on past the arch edge, needs its own patch)
+                # a row starting short of the flare is carried BACK on Kunos's own surface at its height
+                # (4 mm steps, until it leaves the band's triangles or reaches the flare's footprint): the front of the
+                # flare is a ramp (x 777 -> 750 over 34 mm of height) - rows carried flat sat 8-9 mm under it
+                zb = np.arange(zq[0] - 0.004, SIDES[SIDE]['zwin'][0], -0.004); yb_ = np.full(len(zb), np.median(yq))
+                xb = x_on(V, B, yb_, zb)
+                if os.environ.get('FB_FLARE') and os.path.exists(os.environ['FB_FLARE']):
+                    sys.path.append(r'D:\ClaudeData\pylibs'); import shapely
+                    from shapely.geometry import Polygon
+                    xb[shapely.contains_xy(Polygon(np.load(os.environ['FB_FLARE'])['foot']).buffer(0.001), zb, yb_)] = np.nan
+                k_ = np.argmax(~np.isfinite(xb)) if (~np.isfinite(xb)).any() else len(zb)
+                if k_: zq, xq, yq = np.r_[zb[:k_][::-1], zq], np.r_[xb[:k_][::-1], xq], np.r_[yb_[:k_], yq]
             if SIDES[SIDE].get('end') and os.environ.get('FB_END', '1') == '1':
                 # (wing) the groove's rows end ON the end line B-C-A: vertices past it are the end face's own corners
                 # (604: 905.2 mm, 1 mm proud) - in the row they kinked it (a streak down the flank)
@@ -369,8 +382,8 @@ def build(car, out):
         V_, F_, N_, B_ = candidates(car, nowall=True)
         Xk = np.unique(V_[np.unique(B_)], axis=0)
         ns_, nc_ = G.shape[:2]
-        G = CF.fit_surface(G, 0, ns_, V_, B_, N_, Xk, mu=max(6, ns_ // int(os.environ.get('FB_MU_DIV', 2))), mv=max(5, nc_ // 2), back=0,
-                           w_vert=float(os.environ.get('FB_W_VERT', 3.0)), w_norm=float(os.environ.get('FB_W_NORM', 0.02)), lam=float(os.environ.get('FB_LAM', 0.02)), w_off=float(os.environ.get('FB_W_OFF', 1.0)))
+        G = CF.fit_surface(G, 0, ns_, V_, B_, N_, Xk, mu=max(6, int(ns_ / float(os.environ.get('FB_MU_DIV', 2)))), mv=max(5, int(nc_ / float(os.environ.get('FB_MV_DIV', 2)))), back=0,
+                           w_vert=float(os.environ.get('FB_W_VERT', 3.0)), w_norm=float(os.environ.get('FB_W_NORM', 0.02)), lam=float(os.environ.get('FB_LAM', 0.02)), w_off=float(os.environ.get('FB_W_OFF', 1.0)), maxdist_n=float(os.environ.get('FB_NDIST', 0.015)))
     if END is not None or NOSE_POLY[0] is not None:
         # the trim points' x ON the grid surface (FreeCAD maps them to (u, v) by projection: 9 mm off in the groove they
         # would slide along it)
