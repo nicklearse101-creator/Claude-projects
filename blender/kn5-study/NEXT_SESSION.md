@@ -1,4 +1,34 @@
-# Next session: Blender Work / AE86 replica (handover, 2026-11-27)
+# Next session: Blender Work / AE86 replica (handover, 2026-11-30)
+
+**Start here (30 Nov): the wing's FRONT CORNER (over the headlamp) done** - the sawtooth crack and lumps are gone
+(`blender/images/front_corner_v1_grey.png`: Kunos / 27 Nov / now). GEO_body 94.3 / 98.6 % within 1 / 3 mm (94.2 before).
+- Kunos: the shoulder's rows (30/51/66/79/84/89 deg) run on round the front corner at nearly constant x and END ON the
+  headlamp lip (piece 0's edge, y 0.6355; a second row 1.5 mm above at 0.637). `shoulder_build.py` now carries every row
+  on, vertex by vertex (straightest mesh step ahead), to the lip; ahead of where row 30 ends (z30 = 1.8426) a station's
+  profile starts on the lip.
+- The roll narrows to 2.3 mm at the tip: 48 columns there rang in FreeCAD. Now a SKIRT (straight, along the first facet,
+  direction smoothed along the car) carries each profile past its bottom edge, columns are counted from the gap side B
+  (frozen spacing ahead of z30), and the face is TRIMMED on the bottom edge (`trim_outer` + new `trim_keep: 'high'` in
+  panel_fit_freecad.py). With B at v0 FreeCAD's surface had 1.1 mm spikes all along B - keep B at v1 (last column).
+- Lumps: Kunos's vertices wobble about the fair surface its NORMALS show. `corner_fit.fit_surface`: the front corner
+  (z > 1.74) as ONE tensor B-spline (16 x 27 controls over station/column index) in a single linear solve - nodes held
+  along the surface (tangent, w 1) and weakly along the normal (0.1), Kunos vertices (w 3), Kunos's interpolated normals
+  S_i.N = S_j.N = 0 (w 0.02 = 1 deg ~ 0.1 mm; only on the face: not the skirt / fold), fairness; the gap-side fold's 16
+  columns blended back to the grid (the spline can't hold the 135 deg fold). Lessons: normal-only rows let the surface
+  SHRINK (anchor tangentially); per-node offsets = checkerboard; hard-pinning edge nodes brought lumps back.
+- Trim edge: dense (1 mm) ahead of z 1.70 incl. the exact corner vertex, projected onto the fitted surface; saved as
+  `edge_dense` and used as the SKIN's top outline too (else a hairline gap + 1 mm triangle at the corner).
+- `wingskin_build.py`: the skin now runs forward under the shoulder to the lamp lip and the opening's rear edge
+  (`lamp_edge`: piece 0's boundary round the opening), front vertices weighted x5 (else 1-2 mm proud along the lip).
+- Scores: shoulder front-corner Kunos vertices median 0.10-0.15, max 0.83 mm (27 Nov: 15 mm, not covered); skin front
+  median 0.22 max 1.1; shoulder/skin join gap median 0.06 / p95 0.15 mm (same as the existing join behind it).
+- Checks used (D:/ClaudeData/tmp/frontreg): zb.py (isophote stripes, Kunos vs ours), bchk.py, chk.sh, offk.py, join.png.
+- LEFT on the wing front (next): (1) the LEDGE strip ahead of the arch (y 0.568-0.607, z flare..1.7175) is still old wing
+  faces - Kunos rows straight along the car (0.5985/0.5971/0.5957 soft crease, 0.5761, 0.570/0.5682 round under): a rows
+  loft like frontband_build (new SIDE ahead of the front arch); (2) the flare's blunt front end + the fragments at the arch
+  top's front (z ~1.43); (3) the shoulder's rear-end crease (z 0.72); then front bumper streaks, GEO_hood_SUB2, audit.
+
+## Handover 2026-11-27
 
 **Start here (27 Nov): the FRONT WING rebuilt curves-first** (it was the car's worst part: the 10 Nov panel fit, sub-panels
 split on a line 80 mm above the arch = the "crack at y 0.69", soft rounded flare, fit p95 up to 6.6 mm). Now four builds

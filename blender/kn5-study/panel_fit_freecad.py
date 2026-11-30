@@ -63,7 +63,7 @@ for p in res:
         tf = time.time(); G_ = np.array(p['grid'])
         srf = Part.BSplineSurface()
         try:
-            srf.approximate(Points=[[App.Vector(*q) for q in row] for row in G_], DegMin=3, DegMax=5, Tolerance=0.02)
+            srf.approximate(Points=[[App.Vector(*q) for q in row] for row in G_], DegMin=3, DegMax=5, Tolerance=float(p.get('approx_tol') or 0.02))   # approx_tol (30 Nov): a looser fit smooths node jitter
             face = srf.toShape()
             dev = max(srf.toShape().distToShape(Part.Vertex(App.Vector(*q)))[0] for q in G_.reshape(-1, 3)[::7])
         except Exception as ex:          # 'Surface not done' (an extended sweep's narrow band, 19 Nov): interpolate it
@@ -148,7 +148,7 @@ for p in res:
             Lv_ = max(float(np.linalg.norm(np.diff(G_[i], axis=0), axis=1).sum()) for i in range(0, len(G_), max(1, len(G_) // 20)))
             nu_ = max(2, int(np.ceil(Lu_ / ml_)) + 1); nv_ = max(2, int(np.ceil(Lv_ / (ml_ * 0.5))) + 1)   # finer across (tight knee)
             us_, vs_ = np.linspace(u0_, u1_, nu_), np.linspace(v0_, v1_, nv_)
-            vt_ = None
+            vt_ = None; keep_hi_ = p.get('trim_keep') == 'high'      # (30 Nov) keep vt(u)..v1 instead of v0..vt(u)
             if p.get('trim_outer'):
                 # the grid runs past the panel's outer edge: trim it on the given outline (3D points on the surface).
                 # The outline in (u, v) is a graph v = vt(u) (one crossing per row); mesh lines at the uniform u plus
@@ -183,13 +183,14 @@ for p in res:
             for _it in range(10):
                 add_ = []
                 for a_, b_ in zip(us_[:-1], us_[1:]):
-                    m_ = 0.5 * (a_ + b_); A_, B_, M_ = srf.value(a_, v0_), srf.value(b_, v0_), srf.value(m_, v0_)
+                    ve_ = v1_ if keep_hi_ else v0_
+                    m_ = 0.5 * (a_ + b_); A_, B_, M_ = srf.value(a_, ve_), srf.value(b_, ve_), srf.value(m_, ve_)
                     if ((A_ + B_) * 0.5 - M_).Length > float(os.environ.get('PF_GRID_SAG', 0.05)): add_.append(m_)
                 if not add_: break
                 us_ = np.unique(np.r_[us_, add_])
             pts_, nn = [], []
             for u_ in us_:
-                for v_ in (vs_ if vt_ is None else v0_ + (vs_ - v0_) * (float(vt_(u_)) - v0_) / (v1_ - v0_)):
+                for v_ in (vs_ if vt_ is None else (v0_ + (vs_ - v0_) * (float(vt_(u_)) - v0_) / (v1_ - v0_)) if not keep_hi_ else (float(vt_(u_)) + (vs_ - v0_) * (v1_ - float(vt_(u_))) / (v1_ - v0_))):
                     q = srf.value(u_, v_); n_ = safe_normal(srf, u_, v_); pts_.append([q.x, q.y, q.z]); nn.append([n_.x, n_.y, n_.z])
             nu_ = len(us_)
             if vt_ is not None:
@@ -210,7 +211,8 @@ for p in res:
                         ed_.append(Part.Geom2d.Line2dSegment(V2(*uvc[a_]), V2(*uvc[b_])).toShape(srf))
                     post_ = Part.Geom2d.Line2dSegment(V2(*uvc[-1]), V2(u1_, uvc[-1, 1])) if uvc[-1, 0] < u1_ - 1e-9 else None
                     if post_: ed_.append(post_.toShape(srf))
-                    for A_, B_ in (((u1_, uvc[-1, 1]), (u1_, v0_)), ((u1_, v0_), (u0_, v0_)), ((u0_, v0_), (u0_, uvc[0, 1]))):
+                    ve_ = v1_ if keep_hi_ else v0_
+                    for A_, B_ in (((u1_, uvc[-1, 1]), (u1_, ve_)), ((u1_, ve_), (u0_, ve_)), ((u0_, ve_), (u0_, uvc[0, 1]))):
                         ed_.append(Part.Geom2d.Line2dSegment(V2(*A_), V2(*B_)).toShape(srf))
                     ft_ = Part.Face(srf, Part.Wire(Part.__sortEdges__(ed_)))
                     fx_ = ft_.copy(); fx_.fix(1e-3, 1e-4, 1e-2)

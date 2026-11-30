@@ -60,6 +60,26 @@ def shoulder_rows(X, NX, nb):
     return rows
 
 
+LIP_Y = 0.6355                                           # the headlamp-top lip (piece 0's edge over the lamp)
+
+
+def car_of(R):
+    return os.environ.get('WS_CAR') or 'D:/SteamLibrary/steamapps/common/assettocorsa/content/cars/ks_toyota_ae86'
+
+
+def lamp_edge(car):
+    """(30 Nov) piece 0's edge round the headlamp opening, side of the wing: the lip (y 0.6355) from the front corner
+    back, the opening's round corner and its rear edge (z 1.7175) down; ordered along it (x, y, z)"""
+    V, F, N = PF.load_mesh(car, 'GEO_body', raw=True)
+    p = PF.crease_pieces(V, F, N)[0]; cc = V[p].mean(1); P0 = p[(cc[:, 0] > 0.5) & (cc[:, 2] > 0.6) & (cc[:, 1] > 0.15)]
+    kk = np.round(V / 1e-6).astype(np.int64); _, wid = np.unique(kk, axis=0, return_inverse=True); wid = wid.ravel()
+    rep = np.zeros(wid.max() + 1, int); rep[wid] = np.arange(len(wid))
+    G = wid[P0]; E = np.sort(np.r_[G[:, [0, 1]], G[:, [1, 2]], G[:, [2, 0]]], 1); u, c = np.unique(E, axis=0, return_counts=True)
+    Q = np.unique(V[rep[np.unique(u[c == 1])]], axis=0)
+    Q = Q[(Q[:, 2] > 1.69) & (Q[:, 1] > 0.55) & (Q[:, 1] < LIP_Y + 0.001) & (Q[:, 0] > 0.66)]
+    return Q[np.argsort(-(Q[:, 2] - (LIP_Y - Q[:, 1])))]         # along the edge: back along the lip, then down
+
+
 def region(X, NX, tilt, R):
     """the skin's side-view polygon and its boundary pieces"""
     fl = np.load(os.path.join(R, 'flare/flare_grid.npz')); G = fl['grid']
@@ -77,18 +97,35 @@ def region(X, NX, tilt, R):
     D = D[keep]
     # top: the shoulder build's first row (shoulder_build.py: Kunos's ~30 deg row, the roll above it is the shoulder's);
     # behind the shoulder's start (by the door) Kunos's own ~30 deg row vertices
-    sg = np.load(os.path.join(R, 'shoulder/shoulder_grid.npz'))['grid']
+    sgz = np.load(os.path.join(R, 'shoulder/shoulder_grid.npz')); sg = sgz['grid']
     top = sg[:, 0]
+    LAMP = None
+    if 'edge' in sgz.files and os.environ.get('WS_FRONT', '1') == '1':
+        # (30 Nov) the shoulder now runs round the front corner to the headlamp lip: the skin's top edge is the
+        # shoulder's bottom edge up to where row 30 meets the lip (z30), then the skin ends on the lamp opening - the lip
+        # (y 0.6355) back to the opening's round corner and its rear edge (z 1.7175) down to the ledge
+        Ed = sgz['edge']; z30 = Ed[Ed[:, 1] > LIP_Y + 3e-4, 2].max()
+        top = top[top[:, 2] <= z30 + 1e-6]
+        if 'edge_dense' in sgz.files:                    # the shoulder's real (trimmed) bottom edge ahead of z 1.70
+            ed_ = sgz['edge_dense']; z30 = ed_[ed_[:, 1] > LIP_Y + 1e-4, 2].max()   # (the last STATION above the lip was 1 mm
+            ed_ = ed_[(ed_[:, 2] > 1.70) & (ed_[:, 2] <= z30 + 1e-6)]               # short: the outline cut the corner)
+            top = np.r_[top[top[:, 2] <= 1.70], ed_]
+        LAMP = lamp_edge(car_of(R)); LAMP = LAMP[(LAMP[:, 2] < top[-1, 2] - 2e-4) & (LAMP[:, 1] >= Y_LEDGE)]
     rr = (tilt > 25) & (tilt < 38) & (X[:, 2] < top[0, 2] - 0.005) & (X[:, 1] > top[0, 1] - 0.05)
     if rr.any(): top = np.r_[X[rr], top]
     top = top[np.argsort(top[:, 2])]
     ztop = lambda z: np.interp(z, np.r_[D[-1, 2], top[:, 2]], np.r_[D[-1, 1], top[:, 1]])
-    zs = np.linspace(D[-1, 2], Z_FRONT, 200)
-    outer = np.r_[D[:, [2, 1]], np.c_[zs, ztop(zs)], [[Z_FRONT, 0.55], [D[0, 2], 0.55]]]
+    if LAMP is None:
+        zs = np.linspace(D[-1, 2], Z_FRONT, 200)
+        outer = np.r_[D[:, [2, 1]], np.c_[zs, ztop(zs)], [[Z_FRONT, 0.55], [D[0, 2], 0.55]]]
+    else:
+        zs = np.linspace(D[-1, 2], top[-1, 2], 300)
+        ze = np.interp(Y_LEDGE, LAMP[::-1, 1], LAMP[::-1, 2])            # the opening's rear edge at the ledge
+        outer = np.r_[D[:, [2, 1]], np.c_[zs, ztop(zs)], LAMP[:, [2, 1]], [[ze, Y_LEDGE], [ze, 0.55], [D[0, 2], 0.55]]]
     P = Polygon(outer).buffer(0)
     P = P.difference(foot).difference(endw).difference(hole).difference(box(1.38, 0.0, 3.0, Y_LEDGE))
     P = max(getattr(P, 'geoms', [P]), key=lambda q: q.area)
-    return P, dict(door=D, top=top, foot=foot, endw=endw, G=G, SG=sg)
+    return P, dict(door=D, top=top, foot=foot, endw=endw, G=G, SG=sg, B3=sgz['bottom3'] if 'bottom3' in sgz.files else None)
 
 
 def edge_data(R, info, X, tilt):
@@ -100,6 +137,8 @@ def edge_data(R, info, X, tilt):
     Bp = Bp[(Bp[:, 1] > 0.6445) & shapely.contains_xy(Polygon(bg['end_band']).buffer(0.002), Bp[:, 2], Bp[:, 1])]
     # the shoulder roll's first rows (normal tilt 38-50 deg) set the skin's slope at its top edge
     sh = info['SG'][::2, :3].reshape(-1, 3)                  # the shoulder's first 3 columns (position + slope)
+    if info.get('B3') is not None:
+        sh = info['B3'][::2].reshape(-1, 3)                  # (30 Nov) the same on the shoulder's final, fitted surface
     # the ledge's top ahead of the arch
     lg = X[(X[:, 2] > 1.40) & (X[:, 2] < Z_FRONT + 0.02) & (X[:, 1] > Y_LEDGE - 0.004) & (X[:, 1] < Y_LEDGE + 0.002) & (tilt < 30)]
     return np.r_[fl, Bp, sh, lg], dict(flare=len(fl), band=len(Bp), shoulder=len(sh), ledge=len(lg))
@@ -143,6 +182,9 @@ def fit_height(car, P, Pd, isk):
     Zs, Ys, NI = normal_field(car, P)
     gz = -NI[:, 2] / NI[:, 0]; gy = -NI[:, 1] / NI[:, 0]
     Bk = design(Pd[:, 2], Pd[:, 1])[0]; wpt = np.where(isk, 1.0, float(os.environ.get('WS_WE', 25.0)))
+    # (30 Nov) the front corner's vertices x5: few of them against the shoulder's dense edge data, they lost (skin 1-2 mm
+    # proud along the lamp lip)
+    wpt = np.where(isk & (Pd[:, 2] > 1.70), float(os.environ.get('WS_WKF', 5.0)), wpt)
     _, Bz, By = design(Zs, Ys)
     Dz = PF.diff2(nz); Dy = PF.diff2(ny); Rg = np.r_[np.kron(Dz, np.eye(ny)), np.kron(np.eye(nz), Dy)]
     wg = float(os.environ.get('WS_WG', 2.0)); lam = float(os.environ.get('WS_LAM', 1e-3))
@@ -158,7 +200,7 @@ def fit_height(car, P, Pd, isk):
 def build(car, R, out):
     X, NX, tilt = skin_vertices(car)
     P, info = region(X, NX, tilt, R)
-    ins = shapely.contains_xy(P.buffer(0.0015), X[:, 2], X[:, 1]) & (tilt < 62) & (np.abs(NX[:, 2]) < 0.3)
+    ins = shapely.contains_xy(P.buffer(0.0015), X[:, 2], X[:, 1]) & (tilt < 62) & ((np.abs(NX[:, 2]) < 0.3) | (X[:, 2] > 1.70))   # (the front corner's normals turn forward: n_z to 0.47)
     Xs = X[ins]
     De, cnt = edge_data(R, info, X, tilt)
     print(f'skin: region {P.area * 1e4:.0f} cm2, {ins.sum()} Kunos vertices; edge data ' + ', '.join(f'{k} {v}' for k, v in cnt.items()), flush=True)
