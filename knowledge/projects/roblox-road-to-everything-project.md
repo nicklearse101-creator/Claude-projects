@@ -1,6 +1,6 @@
 ---
 name: roblox-road-to-everything-project
-description: "Roblox life/driving/property game (working title Road to Everything) - private folder Claude-/road-to-everything; Phase 0 COMPLETE 30 Nov, next Phase 1; Studio MCP + Rojo workflow facts"
+description: "Roblox life/driving/property game (working title Road to Everything) - private folder Claude-/road-to-everything; Phase 3a car drives, DEV game on Nik account Nickle1019 (30 Nov); Studio MCP + Rojo workflow facts"
 metadata:
   node_type: memory
   type: project
@@ -11,7 +11,7 @@ metadata:
 Started 2026-11-30 from Nik's ChatGPT master plan. Folder `D:\Claude\Claude-\road-to-everything\` is EXCLUDED from the
 public mirror (publish_public.py EXCLUDE) - Nik: keep private, never push to the public github.
 
-State 30 Nov evening: Phase 0 complete; Phase 1 BUILT (saving via ProfileStore, money, items, interaction prompts,
+State 30 Nov evening: Phase 3a car drives (P3a-10 Server Authority + Nik's test drive next); Phase 0 complete; Phase 1 BUILT (saving via ProfileStore, money, items, interaction prompts,
 test pay board + vending machine, HUD + toasts), all automated P1 tests pass; waiting on Nik's manual P1-02/P1-03
 phone/P1-12. Nik decisions: all proposals accepted, child friendly (target label Minimal), NO energy/sleep system,
 word-list names (no typed text others see). Next after Phase 1 = Phase 3a driving prototype on a grey-box track.
@@ -23,8 +23,11 @@ Workflow facts:
 - Studio MCP: `Roblox_Studio` in ~/.claude.json (cmd /c ...\Roblox\mcp.bat), loads in NEW sessions;
   `python tools/studio_mcp.py luau Server|Client|Edit <code|@file>` works in any session. execute_luau gets its own
   module copies -> read live state via `ServerStorage.DevProbe:Invoke()`.
-- DEV experience "Road to Everything [DEV]": universe 10779986772, place 83179487581627, Studio API access on,
-  Team Create off. Studio account signed in: JoeJoeW1911.
+- DEV experience "Road to Everything [DEV]" (since 30 Nov 18:00) on NIK'S account Nickle1019: universe 10780052926,
+  place 99794120798981 (= GameConfig.DevPlaceIds), Studio API access on, Team Create off, AI data sharing off,
+  Studio MCP "Data access" OFF (Studio turns it on with the MCP switch - turn it off again). Old copy on the son's
+  account JoeJoeW1911 (universe 10779986772) = unused, private. Group later via official user->group transfer.
+- MCP switch: Assistant panel (toolbar knot icon, top right) > ... > Settings > MCP Servers; per account.
 - Computer use: confirm someone is at the PC before request_access (earlier requests came back user_denied unseen).
 - 2-player tests: Studio test dropdown "Server & Clients" + count 2 via computer use, then `tools/studio_multi.py`;
   set dropdown back to "Test" after. Kicked test players leave a "Disconnected" dialog that blocks the next play.
