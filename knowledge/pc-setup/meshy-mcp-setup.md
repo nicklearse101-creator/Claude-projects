@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 492adf9d-8819-4b64-a28b-e276d960f362
-  modified: 2026-10-13T10:45:21.847Z
+  modified: 2026-11-30T10:37:41.692Z
 ---
 
 - Meshy MCP added 2026-10-13 at user scope in ~/.claude.json: `cmd /c npx -y @meshy-ai/meshy-mcp-server` (v0.6.4,
@@ -17,3 +17,4 @@ metadata:
   (Pro plan needed) - ask before any paid call.
 - No `claude` on PATH here: the desktop app's CLI is `%APPDATA%\Claude\claude-code\<version>\<hash>\claude.exe`
   (2.1.295 on 2026-10-13); use it for `claude mcp add-json --scope user ...` / `mcp get` / `mcp remove`.
+  2026-11-30: it moved to `%LOCALAPPDATA%\Claude-Data\claude_pzs8sxrjxfjjc\claude-code\2.1.330\<hash>\claude.exe`.

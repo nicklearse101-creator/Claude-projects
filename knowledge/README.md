@@ -63,3 +63,4 @@ Other confirmed write-ups in this repo: `tools/ac-wiper/` (wiper report + proven
 - [Research agents on Sonnet](preferences/feedback-sonnet-for-research.md) — spawn research/search subagents with model "sonnet" (cheaper); Opus keeps judgement + code (Nik 18 Nov)
 - [Kit edge fixes: measure first](preferences/feedback-kit-edge-fixes.md) — small fit fixes should be quick: print the local vertices/gaps + toggle parts before changing anything; v43 recipe (Nik 23 Nov)
 - [AC: native way first](preferences/feedback-ac-native-first.md) — ksanim/ext_config + check how installed mods do it BEFORE Lua hacks (horn gesture, 25 Nov)
+- [Roblox game: Road to Everything](projects/roblox-road-to-everything-project.md) — RLS-Career-inspired Roblox life game, private folder Claude-/road-to-everything (excluded from public mirror); 30 Nov: docs + design done, no code, waiting on Nik's decisions + Studio MCP/DEV experience steps
