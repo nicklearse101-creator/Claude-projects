@@ -11,6 +11,10 @@ metadata:
 Started 2026-11-30 from Nik's ChatGPT master plan. Folder `D:\Claude\Claude-\road-to-everything\` is EXCLUDED from the
 public mirror (publish_public.py EXCLUDE) - Nik: keep private, never push to the public github.
 
+LESSON 1 Dec: Studio play tests run under Nik's account; they used to load his LIVE profile and kick him from the public server (ProfileStore session steal, error 267). Fixed: Studio uses store PlayerData_Studio. Never assume Studio tests are isolated from live players.
+
+State 1 Dec late: place v12 (fixes from Nik's test: sprint, fridge 30, map waypoints, signs, windows, lamps, solid houses). NEXT per plan = Phase 3b Vehicles (Nik's car wishes in IDEAS 13). Still open: DirectionRingSouth + DirectionLink signs stand on the drivers' right (no room on the left - need compact signs).
+
 State 1 Dec night: jobs (depot parcels, warehouse boxes) + starter homes (interior rooms, fridge, tap, light switch) built + play-tested; place v11 saved, Nik publishes (Alt+P) himself; DevPlaceIds emptied while DEV place is public; mobile smoothness pass (shadows off on thin details, building StreamingMesh LOD, streaming radius 512) - real-device result unknown. Next: depot counter in front of a roller door; Welsh "Cartref" for Home needs Nik.
 
 State 1 Dec evening: Phase 2 Tasks 1-8 DONE + Task 9 part 1 (needs slice, food stalls, car hire); place saved v8, NOT published - Nik publishes from the Studio window showing the town (a 2nd stale DEV window 7dfee871 is open - never publish from it) and makes it public for a test tonight. Left in Task 9: 70 mph streaming test, testers navigation, Nik review, final review. Ideas 10-12 (ads, go-karts, bowling) added.
