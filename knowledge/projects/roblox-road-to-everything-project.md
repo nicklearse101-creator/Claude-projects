@@ -11,7 +11,7 @@ metadata:
 Started 2026-11-30 from Nik's ChatGPT master plan. Folder `D:\Claude\Claude-\road-to-everything\` is EXCLUDED from the
 public mirror (publish_public.py EXCLUDE) - Nik: keep private, never push to the public github.
 
-State 30 Nov night: Phase 3a.5 Server Authority experiments done in Studio (SA uses impulses + in-step gravity correction; classic VectorForces; both modes in one codebase, AuthorityMode switched in Studio only - ALWAYS set back to Automatic before publishing); next = live private-server SA test (needs Nik or his OK to drive Roblox Player), then classic-vs-SA decision. Nik drove it: arrows = camera only, chase camera behind car (done). Phase 0 complete; Phase 1 BUILT (saving via ProfileStore, money, items, interaction prompts,
+State 1 Dec 00:20: SERVER AUTHORITY ADOPTED (Nik agreed; live test passed: 0 mispredictions, +0.02 ms/car). AuthorityMode=Server is in the Rojo project files; DEV published that way. Live tests: set GameConfig.DevLiveVehicleTest=true, publish, join with Start-Process 'roblox://experiences/start?placeId=99794120798981', read tools/studio/read_live_tests.luau, set false + republish (no screen use - Nik asked to keep PC use minimal). Next: Phase 3a.6 Nik drives (PC + phone), then Phase 2. Phase 0 complete; Phase 1 BUILT (saving via ProfileStore, money, items, interaction prompts,
 test pay board + vending machine, HUD + toasts), all automated P1 tests pass; waiting on Nik's manual P1-02/P1-03
 phone/P1-12. Nik decisions: all proposals accepted, child friendly (target label Minimal), NO energy/sleep system,
 word-list names (no typed text others see). Next after Phase 1 = Phase 3a driving prototype on a grey-box track.
