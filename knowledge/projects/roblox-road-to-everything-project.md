@@ -11,6 +11,8 @@ metadata:
 Started 2026-11-30 from Nik's ChatGPT master plan. Folder `D:\Claude\Claude-\road-to-everything\` is EXCLUDED from the
 public mirror (publish_public.py EXCLUDE) - Nik: keep private, never push to the public github.
 
+DECIDED by Nik 1 Dec 21:34: players START ON A BICYCLE (not a car): simple, faster than sprint, slower than the slowest car, parked outside their house on first spawn with a "this is yours" pop-up; cycling uses energy faster (more food/water, more work = retention). Also wants optional tutorial pop-ups for first play and at shops etc. Phase 3b design in progress.
+
 LESSON 1 Dec: Studio play tests run under Nik's account; they used to load his LIVE profile and kick him from the public server (ProfileStore session steal, error 267). Fixed: Studio uses store PlayerData_Studio. Never assume Studio tests are isolated from live players.
 
 State 1 Dec late: place v12 (fixes from Nik's test: sprint, fridge 30, map waypoints, signs, windows, lamps, solid houses). NEXT per plan = Phase 3b Vehicles (Nik's car wishes in IDEAS 13). Still open: DirectionRingSouth + DirectionLink signs stand on the drivers' right (no room on the left - need compact signs).
