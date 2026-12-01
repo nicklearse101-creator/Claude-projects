@@ -11,7 +11,7 @@ metadata:
 Started 2026-11-30 from Nik's ChatGPT master plan. Folder `D:\Claude\Claude-\road-to-everything\` is EXCLUDED from the
 public mirror (publish_public.py EXCLUDE) - Nik: keep private, never push to the public github.
 
-State 30 Nov evening: Phase 3a car drives (P3a-10 Server Authority + Nik's test drive next); Phase 0 complete; Phase 1 BUILT (saving via ProfileStore, money, items, interaction prompts,
+State 30 Nov night: Phase 3a.5 Server Authority experiments done in Studio (SA uses impulses + in-step gravity correction; classic VectorForces; both modes in one codebase, AuthorityMode switched in Studio only - ALWAYS set back to Automatic before publishing); next = live private-server SA test (needs Nik or his OK to drive Roblox Player), then classic-vs-SA decision. Nik drove it: arrows = camera only, chase camera behind car (done). Phase 0 complete; Phase 1 BUILT (saving via ProfileStore, money, items, interaction prompts,
 test pay board + vending machine, HUD + toasts), all automated P1 tests pass; waiting on Nik's manual P1-02/P1-03
 phone/P1-12. Nik decisions: all proposals accepted, child friendly (target label Minimal), NO energy/sleep system,
 word-list names (no typed text others see). Next after Phase 1 = Phase 3a driving prototype on a grey-box track.
@@ -28,6 +28,7 @@ Workflow facts:
   Studio MCP "Data access" OFF (Studio turns it on with the MCP switch - turn it off again). Old copy on the son's
   account JoeJoeW1911 (universe 10779986772) = unused, private. Group later via official user->group transfer.
 - MCP switch: Assistant panel (toolbar knot icon, top right) > ... > Settings > MCP Servers; per account.
+- Two-player tests: Test dropdown 'Server & Clients' + spinner to 2 (typing '2' triggers a Studio shortcut), stop with the red (!) button; tools/studio_multi*.py; lag via settings().Network.Inbound/OutboundNetworkMinDelayMs in the client.
 - Computer use: confirm someone is at the PC before request_access (earlier requests came back user_denied unseen).
 - 2-player tests: Studio test dropdown "Server & Clients" + count 2 via computer use, then `tools/studio_multi.py`;
   set dropdown back to "Test" after. Kicked test players leave a "Disconnected" dialog that blocks the next play.
