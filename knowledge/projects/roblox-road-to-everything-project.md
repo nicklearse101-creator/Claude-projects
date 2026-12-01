@@ -11,9 +11,13 @@ metadata:
 Started 2026-11-30 from Nik's ChatGPT master plan. Folder `D:\Claude\Claude-\road-to-everything\` is EXCLUDED from the
 public mirror (publish_public.py EXCLUDE) - Nik: keep private, never push to the public github.
 
+State 1 Dec evening: Phase 2 Tasks 1-8 DONE + Task 9 part 1 (needs slice, food stalls, car hire); place saved v8, NOT published - Nik publishes from the Studio window showing the town (a 2nd stale DEV window 7dfee871 is open - never publish from it) and makes it public for a test tonight. Left in Task 9: 70 mph streaming test, testers navigation, Nik review, final review. Ideas 10-12 (ads, go-karts, bowling) added.
+
+State 1 Dec midday: PHASE 2 (town Swamarthen) in progress, plan docs/superpowers/plans/2026-12-01-phase2-swamarthen.md, ledger .superpowers/sdd/2026-12-01-phase2-swamarthen/progress.md (Tasks 1-2 done, Task 3 layout in progress). Nik 1 Dec: after the town he wants to PUBLISH AND TEST jobs, eating/drinking and housing = the first playable milestone (slice of 3b/4/5/6) - go straight there after Phase 2. Ideas list docs/IDEAS.md (Nik + daughter: build houses, own businesses, pets, emergency services, gang attacks, car upgrades/shop, bank with theft). ENERGY IS BACK (G7 revised 1 Dec: drains with exercise, recovers sitting/resting; still no sleep/beds). Audience 13+, no gore.
+
 State 1 Dec 00:20: SERVER AUTHORITY ADOPTED (Nik agreed; live test passed: 0 mispredictions, +0.02 ms/car). AuthorityMode=Server is in the Rojo project files; DEV published that way. Live tests: set GameConfig.DevLiveVehicleTest=true, publish, join with Start-Process 'roblox://experiences/start?placeId=99794120798981', read tools/studio/read_live_tests.luau, set false + republish (no screen use - Nik asked to keep PC use minimal). Next: Phase 3a.6 Nik drives (PC + phone), then Phase 2. Phase 0 complete; Phase 1 BUILT (saving via ProfileStore, money, items, interaction prompts,
 test pay board + vending machine, HUD + toasts), all automated P1 tests pass; waiting on Nik's manual P1-02/P1-03
-phone/P1-12. Nik decisions: all proposals accepted, child friendly (target label Minimal), NO energy/sleep system,
+phone/P1-12. Nik decisions: all proposals accepted, child friendly (target label Minimal), energy back since 1 Dec (no sleep),
 word-list names (no typed text others see). Next after Phase 1 = Phase 3a driving prototype on a grey-box track.
 Read TODO.md + DEVELOPMENT_LOG.md first.
 
