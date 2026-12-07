@@ -50,3 +50,5 @@ Workflow facts:
 **Why:** Nik demands tested-in-Studio completion, accurate docs, no "I can't".
 **How to apply:** install only on D: ([[feedback-no-c-drive-scratch]]); all subagents Sonnet 5.5
 ([[feedback-sonnet-for-research]]); tool denials are not Nik declining ([[feedback-no-false-blame-tool-denials]]).
+
+7 Dec programme (Nik: continue ChatGPT's 5-6 Dec work, 6 phases; update ai-hub issue #47 via `git credential fill` + curl, the GitHub MCP gets 404 on ai-hub): worktree D:/Claude/claude-worktrees/integration/road-to-everything, branch claude/swamarthen-integration (no merge to main / no publish without Nik). Phase 1 done (fd1161b). Phase 2 characters DONE + pushed 7 Dec (c96f427 NPCs, 718ce13 counters at ShopFixtureKit.CounterTop 2.92; the town is BAKED in build/Swamarthen-claude-integration.rbxl by edit-time builders, so source fixes also need a tools/studio fit script). NEXT = Phase 3 working shops. Unit 2 shop pilot exists only in the place file.
