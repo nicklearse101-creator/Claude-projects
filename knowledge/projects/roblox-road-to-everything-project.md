@@ -70,3 +70,5 @@ Workflow facts:
 **8 Dec 2026 owner decisions** (DEVELOPMENT_LOG.md top entry): save format v2 approved (backup + migrate copies + rollback first); Claude drafts all new prices (Nik may change) -> docs/design/2026-12-08-price-list.md; supplier wholesale £1 (no pence wallet); no beards; own-hair-back yes; remove old Estate Road bowling terminals; Claude drafts clothing list.
 
 **8 Dec morning: decisions carried out** (cloud v65; 211cd0f): old Estate Road bowling removed; barber own-hair (free) Play-tested; SAVE FORMAT v2 live in source (FeatureJournal/FeatureCommit, PlayerDataService.NewTicket/CommitFeature/AwaitFeatureReceipt; DATA_SCHEMA 2a); save backup at D:/ClaudeData/backups/road-to-everything (off-repo, has user ids); price list docs/design/2026-12-08-price-list.md. Gotcha: DevProbe "FeatureTest" exercises v2 in Play (execute_luau require gets separate module copies). Next: pet shop PR102 on v2.
+
+**8 Dec (Nik): pricing is Claude's call** (set prices without asking; Nik may change later). Only market-hall bowling exists now (all old bowling removed, cloud v66).
