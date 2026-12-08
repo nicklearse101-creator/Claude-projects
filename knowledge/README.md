@@ -68,4 +68,5 @@ Other confirmed write-ups in this repo: `tools/ac-wiper/` (wiper report + proven
 - [Tool denials are not Nik declining](preferences/feedback-no-false-blame-tool-denials.md) — 'user_denied' with no dialog on screen: say what the tool returned, investigate, find another route; never 'you declined' / 'I can't' (Nik furious 30 Nov); standing permission to access what's needed
 - [Say which plan step](preferences/feedback-say-which-plan-step.md) — every update on a planned project names phase + step + whether there's anything to see (Nik 30 Nov: couldn't tell what I was doing)
 - [Minimal PC use](preferences/feedback-minimal-pc-use.md) — computer use eats Nik's usage limit: headless routes first, few small screenshots (1 Dec); 8 Dec: release PC when idle; 7 broad Opus workers burned 2 usage windows for 0 commits - narrow briefs, 1-2 workers max
+- [Roblox: publish fast + answer Nik](preferences/feedback-roblox-publish-fast.md) — click existing Studio window + Alt+P, never open_application; hub via git token + curl; reply between steps (8 Dec)
 - [Barber decisions](projects/barber-open-decisions.md) — 8 Dec: no beards; build 'back to my own hair'
