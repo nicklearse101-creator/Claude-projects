@@ -72,3 +72,7 @@ Workflow facts:
 **8 Dec morning: decisions carried out** (cloud v65; 211cd0f): old Estate Road bowling removed; barber own-hair (free) Play-tested; SAVE FORMAT v2 live in source (FeatureJournal/FeatureCommit, PlayerDataService.NewTicket/CommitFeature/AwaitFeatureReceipt; DATA_SCHEMA 2a); save backup at D:/ClaudeData/backups/road-to-everything (off-repo, has user ids); price list docs/design/2026-12-08-price-list.md. Gotcha: DevProbe "FeatureTest" exercises v2 in Play (execute_luau require gets separate module copies). Next: pet shop PR102 on v2.
 
 **8 Dec (Nik): pricing is Claude's call** (set prices without asking; Nik may change later). Only market-hall bowling exists now (all old bowling removed, cloud v66).
+
+**8 Dec 09:10: PUBLISHED at Nik's request** (save v2 now live). Nik rule until public release: every update I apply/publish resets each player's money to £2,000 wallet / £0 bank (TestReset keyed to game.PlaceVersion; items kept); turn off with EconomyConfig.ResetMoneyOnUpdate=false at public release. Publish = computer-use Alt+P in Studio, confirm via Open Cloud GET /cloud/v2/universes/10780052926/places/99794120798981 updateTime.
+
+**8 Dec afternoon: Phase 5 step 1 PET SHOP done** (21a0220, cloud v68, not published): HighEastN1.2 walk-in + home pet room + care, Play-tested on the real Studio DataStore. Studio Play uses Nik's REAL save - snapshot first and put it back with dev-only `DevProbe:Invoke("Restore", userId, {Section=copy})`; MCP execute_luau has its own module copies, so read state via DevProbe "Data". Next: retail stock PR98/99.
