@@ -70,3 +70,4 @@ Other confirmed write-ups in this repo: `tools/ac-wiper/` (wiper report + proven
 - [Minimal PC use](preferences/feedback-minimal-pc-use.md) — computer use eats Nik's usage limit: headless routes first, few small screenshots (1 Dec); 8 Dec: release PC when idle; 7 broad Opus workers burned 2 usage windows for 0 commits - narrow briefs, 1-2 workers max
 - [Roblox: publish fast + answer Nik](preferences/feedback-roblox-publish-fast.md) — click existing Studio window + Alt+P, never open_application; hub via git token + curl; reply between steps (8 Dec)
 - [Barber decisions](projects/barber-open-decisions.md) — 8 Dec: no beards; build 'back to my own hair'
+- [AI Hub image bridge (#48)](projects/ai-hub-image-bridge.md) — claimed 8 Dec; phase 1 #28 Windows acceptance done (draft PR49, 2 fixes); NEXT phase 2 provider check in official docs, then bridge
