@@ -12,5 +12,6 @@ ai-hub issue #48 (Nik said "Yes, start" 2026-12-08 22:19): extend the hub's Loca
 
 Phase 1 DONE 8 Dec: #28 native acceptance at 81c93a6 passed 4/4; fixes (is_reserved removed in 3.15, compile RecursionError/MemoryError crashed the scan, Ctrl+C) + test_windows_native.py in draft PR #49 (branch claude/runner-windows-acceptance -> work/local-runner-review). Reports on #28/#12/#48.
 Workspace: D:\ClaudeData\tmp\hub48 (runner = git worktree of D:\ClaudeData\tmp\ai-hub). Set TEMP/TMP there when running tests.
-NEXT: phase 2 - check official OpenAI/Anthropic docs for subscription-backed image generation, then build the bridge on a branch off claude/runner-windows-acceptance.
+Phase 2 DONE 8 Dec: official docs = Codex CLI + ChatGPT sign-in can generate images (plan limits, not money); bundled codex 0.174 at %LOCALAPPDATA%/OpenAI/Codex/bin/<hash>/codex.exe has image_generation stable+on; exec image path undocumented. Built manual ChatGPT route = image-bridge/ (MCP stdio, CLI, PNG checks), draft PR #50 stacked on #49, 21 tests OK.
+WAITING ON NIK: approve bridge folder (proposed D:\AIHub\image-bridge) + MCP registration for a real greengrocer test; decide whether a Codex route is allowed (launches a Codex agent).
 Hub access via git token + curl, see [[feedback-roblox-publish-fast]].
