@@ -1,17 +1,17 @@
 ---
 name: ai-hub-image-bridge
-description: "ai-hub #48 (image bridge to the hub's local task runner) - claimed 8 Dec; phase 1 = #28 Windows acceptance done (PR49); phase 2 next"
+description: "ai-hub #48 image bridge - INSTALLED 8 Dec: aihub-images MCP (request_image etc.) sends to ChatGPT via Codex automatically; first real image waits for Codex limit reset 10 Dec 07:39"
 metadata:
   node_type: memory
   type: project
   originSessionId: a813767a-e3ab-4976-b237-1aa535195865
-  modified: 2026-12-08T22:23:27.025Z
+  modified: 2026-12-08T22:42:25.081Z
 ---
 
-ai-hub issue #48 (Nik said "Yes, start" 2026-12-08 22:19): extend the hub's Local Task Runner (task-runner/, issues #12/#28, PRs #13/#26) with an image-request bridge (MCP tools request_image / get_image_status / retrieve_image, shared non-C asset folder, PNG checks, manifest); manual ChatGPT route if the subscription has no supported API; £0 spend, no install/merge without Nik.
+When Nik asks me to generate an image: call the `aihub-images` MCP tool `request_image` (route codex, default), then poll `get_image_status`, then `retrieve_image` for the D: path. Nik chose this 8 Dec ("Option 1": automatic via Codex on his ChatGPT plan, no manual steps). Standard ChatGPT chat can NOT be automated (no supported interface; OpenAI ToU ban programmatic output extraction) - don't offer browser-driving chatgpt.com.
 
-Phase 1 DONE 8 Dec: #28 native acceptance at 81c93a6 passed 4/4; fixes (is_reserved removed in 3.15, compile RecursionError/MemoryError crashed the scan, Ctrl+C) + test_windows_native.py in draft PR #49 (branch claude/runner-windows-acceptance -> work/local-runner-review). Reports on #28/#12/#48.
-Workspace: D:\ClaudeData\tmp\hub48 (runner = git worktree of D:\ClaudeData\tmp\ai-hub). Set TEMP/TMP there when running tests.
-Phase 2 DONE 8 Dec: official docs = Codex CLI + ChatGPT sign-in can generate images (plan limits, not money); bundled codex 0.174 at %LOCALAPPDATA%/OpenAI/Codex/bin/<hash>/codex.exe has image_generation stable+on; exec image path undocumented. Built manual ChatGPT route = image-bridge/ (MCP stdio, CLI, PNG checks), draft PR #50 stacked on #49, 21 tests OK.
-WAITING ON NIK: approve bridge folder (proposed D:\AIHub\image-bridge) + MCP registration for a real greengrocer test; decide whether a Codex route is allowed (launches a Codex agent).
-Hub access via git token + curl, see [[feedback-roblox-publish-fast]].
+Install: checkout D:\AIHub\ai-hub (branch claude/image-bridge, PR #50 stacked on #49), data D:\AIHub\image-bridge, MCP registered in ~/.claude.json mcpServers (backup D:\ClaudeData\tmp\hub48\claude.json.BACKUP-before-aihub-images). Owner CLI: python -I -B D:\AIHub\ai-hub\image-bridge\bridge_cli.py --root D:\AIHub\image-bridge list|send|show <id>.
+How it works: background sender inside the MCP server (only while Claude Code is open) runs the Codex app's bundled codex.exe (%LOCALAPPDATA%/OpenAI/Codex/bin/<hash>/) `exec --ephemeral -s read-only -c features.image_generation=true`, API keys stripped; picks the new PNG from ~/.codex/generated_images, verifies, files on D:, deletes the C: copy. Usage limit -> whole queue waits until reset+1 min.
+
+STATUS 8 Dec 22:45: Codex plan limit hit until 2026-12-10 07:38. Greengrocer test request img-20261208-224140-da37010b queued (waits until 07:39 UTC 10 Dec). UNVERIFIED with a real image - first real run may reveal: actual generated_images layout, size support for non-standard shapes. Check it after the reset and report on #48.
+Earlier: #28 runner acceptance done (PR #49, 2 fixes). Workspace D:\ClaudeData\tmp\hub48 (dev worktree of D:\ClaudeData\tmp\ai-hub); set TEMP/TMP there for tests. Hub access via git token + curl, see [[feedback-roblox-publish-fast]].
