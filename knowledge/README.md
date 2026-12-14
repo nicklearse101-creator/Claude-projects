@@ -72,3 +72,4 @@ Other confirmed write-ups in this repo: `tools/ac-wiper/` (wiper report + proven
 - [Barber decisions](projects/barber-open-decisions.md) — 8 Dec: no beards; build 'back to my own hair'
 - [AI Hub image bridge (#48)](projects/ai-hub-image-bridge.md) — 'generate an image' = aihub-images MCP request_image -> ChatGPT via Codex, automatic (installed 8 Dec); first real image waits for Codex limit reset 10 Dec 07:39; ChatGPT chat itself can't be automated; mailbox A+C installed e9b7dc3 (GitHub channel = hub #51, ChatGPT round trip passed 9 Dec; Work/Cowork test replies pending); in Code use aihub-images tools (aihub-mailbox = cowork, denied)
 - [Roblox: no blockiness](preferences/feedback-roblox-no-blockiness.md) — smooth detailed models even in proposal pictures, never box figures (14 Dec)
+- [Roblox upload folder](preferences/feedback-roblox-upload-folder.md) — upload refused for folder: copy into D:/Claude/Swamarthen_Artwork and carry on (14 Dec)
