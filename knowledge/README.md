@@ -60,7 +60,7 @@ Other confirmed write-ups in this repo: `tools/ac-wiper/` (wiper report + proven
 - [Skin gen reminder 12 Nov](projects/skin-gen-reminder-nov12.md) - REMIND NIK: logo list mouse wheel only full screen; Corvette side-window tint on the windscreen; 13 Nov: alignment grid on the preview; window stickers unreliable (missing / inside only) - all for later, his choice
 - [Skin gen reminder 16 Nov](projects/skin-gen-reminder-nov16.md) - REMIND NIK: edit skins (1.12), 2D mode (1.13), interior (1.14) done; left: other sims
 - [Watch long runs myself](preferences/feedback-watch-long-runs.md) — every long background run: timeout + Monitor for stall (log quiet 5 min) / errors / finish; Nik had to ask about a 15-min hang (17 Nov)
-- [All subagents on Sonnet 5.5](preferences/feedback-sonnet-for-research.md) — EVERY Agent call gets model "sonnet" (research, web-fetch, explore, review...); main session keeps judgement + code (Nik 18 + 30 Nov)
+- [Subagent models](preferences/feedback-sonnet-for-research.md) — Haiku menial, Sonnet code/research/review, main session finalises (Nik 15 Dec)
 - [Kit edge fixes: measure first](preferences/feedback-kit-edge-fixes.md) — small fit fixes should be quick: print the local vertices/gaps + toggle parts before changing anything; v43 recipe (Nik 23 Nov)
 - [AC: native way first](preferences/feedback-ac-native-first.md) — ksanim/ext_config + check how installed mods do it BEFORE Lua hacks (horn gesture, 25 Nov)
 - [Roblox: implement in Studio](preferences/feedback-roblox-studio-implemented.md) — every Road to Everything feature must be installed + Play-tested in the Studio place so Nik can publish; source-only is not done (7 Dec)
