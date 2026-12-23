@@ -23,4 +23,4 @@ Nik signs in to Epic and accepts the licence personally.
 
 **How to apply:** never put engine, cache or projects on C: - see [[feedback-no-c-drive-scratch]] and [[pc-drive-space]].
 
-**23 Dec 2026, evening:** Nik said yes to removing Delta Force; uninstalled through Steam, D: now has 186 GB free. UE-LocalDataCachePath (user variable) = D:\UnrealCache is set. The game is Dead Road (driving + scavenging survival, starts from the vehicle template) and Nik wants the Nova as the car. NEXT = Nik installs 5.9 from the Epic launcher to D:\Epic Games with Templates & Feature Packs + Engine Source; then check the cache really lands on D:.
+**23 Dec 2026, evening:** Nik said yes to removing Delta Force; uninstalled through Steam, D: now has 186 GB free. UE-LocalDataCachePath (user variable) = D:\UnrealCache is set. The game is Dead Road (driving + scavenging survival, starts from the vehicle template) and Nik wants the Nova as the car. 21:04: Nik started the 5.9 download (about 30 GB), it goes to D:\UE_5.9. NEXT = when Nik says it is finished, check the install has Templates & Feature Packs + Engine Source, and check the cache really lands on D:.
