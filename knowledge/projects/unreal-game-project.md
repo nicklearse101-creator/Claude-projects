@@ -22,3 +22,5 @@ user variable `UE-LocalDataCachePath` set to a D: folder BEFORE the first launch
 Nik signs in to Epic and accepts the licence personally.
 
 **How to apply:** never put engine, cache or projects on C: - see [[feedback-no-c-drive-scratch]] and [[pc-drive-space]].
+
+**23 Dec 2026, evening:** Nik said yes to removing Delta Force; uninstalled through Steam, D: now has 186 GB free. UE-LocalDataCachePath (user variable) = D:\UnrealCache is set. The game is Dead Road (driving + scavenging survival, starts from the vehicle template) and Nik wants the Nova as the car. NEXT = Nik installs 5.9 from the Epic launcher to D:\Epic Games with Templates & Feature Packs + Engine Source; then check the cache really lands on D:.
