@@ -43,3 +43,5 @@ Building the car mesh with the graphics card reset the display driver twice: use
 NEXT = Nik's morning test drive; GitHub push still waits for the empty private `dead-road` repo.
 
 **How Nik wants updates (24 Dec 2026):** "Let me know what you're doing as you go": post a short message in the thread as each part of a job is finished, not only the checklist and one report at the end.
+
+**24 Dec 2026, about 01:45:** bonnet (key B) and boot (key V) open in the game, asked for by Nik as "important". Hinges come from the Nova v4 project's rig.py. In-game car is 0.84M triangles, still about 76 fps. Committed. NEXT unchanged: Nik's test drive, his pick for the sky, the empty private `dead-road` repo.
