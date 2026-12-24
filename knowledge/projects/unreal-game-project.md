@@ -45,3 +45,5 @@ NEXT = Nik's morning test drive; GitHub push still waits for the empty private `
 **How Nik wants updates (24 Dec 2026):** "Let me know what you're doing as you go": post a short message in the thread as each part of a job is finished, not only the checklist and one report at the end.
 
 **24 Dec 2026, about 01:45:** bonnet (key B) and boot (key V) open in the game, asked for by Nik as "important". Hinges come from the Nova v4 project's rig.py. In-game car is 0.84M triangles, still about 76 fps. Committed. NEXT unchanged: Nik's test drive, his pick for the sky, the empty private `dead-road` repo.
+
+**Engine sound (24 Dec 2026):** no Assetto Corsa sounds (owned by Kunos/modders). Candidates offered to Nik, he downloads (Freesound login): Opel Astra 1.6 16V https://freesound.org/people/qubodup/sounds/147243/ (CC BY 4.0, credit "qubodup"), Mini Cooper S https://freesound.org/people/TheLittleCrow/sounds/669618/ (CC0). File goes in D:\Claude\DeadRoad\SourceArt\Sound; then cut into the six On/Off loops named like S_Nova_On_900.wav.
