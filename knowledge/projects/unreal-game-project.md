@@ -31,3 +31,9 @@ Codex (Nik's choice) rigged a COPY of the Nova: D:\Claude\DeadRoad_Nova (nova_ri
 NEXT = after that: check it drives and the frame rate, then make a lighter in-game version (fewer triangles and material slots), then the plain road.
 
 **23 Dec 2026, 23:07:** Codex finished: 129 files in D:\Claude\DeadRoad\Content\Vehicles\NovaGTE (SK_Nova, skeleton, physics asset, 100 materials, 4 clips). Read D:\Claude\DeadRoad_Nova\Nova_Unreal_Handover.md first. Not driveable yet, and shading, glass and collision are unchecked on screen. NEXT = once Nik has looked and closed Unreal: build the Nova vehicle pawn (front wheel drive, wheel radius 29.15 cm, front calipers steer but do not roll), then frame rate / lighter version, then the plain road.
+
+**24 Dec 2026, 00:30: THE NOVA DRIVES.** Project = git repo D:\Claude\DeadRoad (main, committed; GitHub push waits for an empty private repo `dead-road`, the connector cannot create repos). Read README.md and Tools/NOTES.md first. Opens on Content/DeadRoad/Maps/L_FirstDrive (3 km plain A-road), car = Content/DeadRoad/Nova/BP_Nova. Keys: WASD, Space, Tab camera, L lights, O doors, P wipers, Backspace reset.
+Lighter Nova: 2.77M -> 0.80M triangles, 100 -> 5 materials, 3 distance versions; full-detail SK_Nova kept in Content/Vehicles/NovaGTE (474 MB, not in git). Measured on Nik's PC in the hidden editor: 1080p 49 -> 63 fps, native 4K 25 -> 26 fps (the sky/lighting is the 4K cost, not the car).
+Backup before this work: D:\Claude\DeadRoad_BACKUP_2026-12-23_before_driveable.
+**Lessons:** Unreal 5.9 bans MSVC 14.51 (the one installed), so Blueprint only unless 14.50 is installed on C:. Blueprints can be written as text through the editor's own MCP server (Graph DSL tools). Scripted Unreal starts must set UE-LocalDataCachePath themselves or the cache lands on C:.
+NEXT = Nik drives it and gives feedback; then push to GitHub, then the next step of the game plan.
