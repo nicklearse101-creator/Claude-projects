@@ -37,3 +37,9 @@ Lighter Nova: 2.77M -> 0.80M triangles, 100 -> 5 materials, 3 distance versions;
 Backup before this work: D:\Claude\DeadRoad_BACKUP_2026-12-23_before_driveable.
 **Lessons:** Unreal 5.9 bans MSVC 14.51 (the one installed), so Blueprint only unless 14.50 is installed on C:. Blueprints can be written as text through the editor's own MCP server (Graph DSL tools). Scripted Unreal starts must set UE-LocalDataCachePath themselves or the cache lands on C:.
 NEXT = Nik drives it and gives feedback; then push to GitHub, then the next step of the game plan.
+
+**24 Dec 2026, 01:35:** Nik asked (from bed) for engine sound, dash needles, lights incl. interior, and a better sky. All done and committed: keys L lights, H main beam, Q/E/Z indicators, I interior light, N time of day. Engine sound is synthesised (Tools/make_engine_sound.py) and I cannot hear it, so Nik must judge it. Real 4K window: 59 -> 77 fps by day, about 57 at night in the test window (the earlier "25 fps at 4K" was native rendering, not what Nik gets).
+Building the car mesh with the graphics card reset the display driver twice: use -nullrhi (Tools/NOTES.md).
+NEXT = Nik's morning test drive; GitHub push still waits for the empty private `dead-road` repo.
+
+**How Nik wants updates (24 Dec 2026):** "Let me know what you're doing as you go": post a short message in the thread as each part of a job is finished, not only the checklist and one report at the end.
