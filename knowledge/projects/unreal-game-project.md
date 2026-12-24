@@ -55,3 +55,8 @@ Later 24 Dec: weather is now dynamic (Nik: "Weather would be dynamic so use as r
 Tested: petrol run, title, intro videos, driving 335 to 1010 m. NOT tested: crash, repair, saving, dying, driving at 4K (title screen 41 fps at 4K).
 **Lesson:** a blueprint write can say ok and still fail to compile; search the log for "failed to compile".
 NEXT = Nik's feedback; put the title-clock fix (already in the story pack's text) into the blueprint; 4K driving check; crash and repair test; world sounds pack; then move it all into D:\Claude\DeadRoad (gitignore the Fab and tree packs). Keep my Unreal closed while Nik plays.
+
+**24 Dec 2026, 16:20:** second playable version in D:\Claude\DeadRoad_Play (trees fixed, Tab inventory, U repairs, rewritten words, world sounds; saving and no-respawn tested). Sources committed locally in D:\Claude\DeadRoad SourceArt/{survival,story,damage,sounds}; Content still only in the test copy.
+Nik's decisions: on-screen words short and plain ("the hints are a bit ai"), longer hints OK in the tutorial; searched places never refill in a journey; finish the whole first map (tent to farmhouse) before forks in the road; then a packaged Windows version for friends (cards as good as Nik's), keeping the Assetto engine sound.
+Repo github.com/nicklearse101-creator/DeadRoad is for notes and issues ONLY: never push the project, assets or SoundPrivate there; sign comments "From: Claude".
+NEXT = Nik's feedback on version 2; real models for blocks and white boxes (model packs in the shared folder dead_road/for_pc); dress 900 m to 8.1 km; 4K driving fps; move Content into the real project.
