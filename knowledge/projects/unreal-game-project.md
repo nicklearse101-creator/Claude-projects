@@ -60,3 +60,12 @@ NEXT = Nik's feedback; put the title-clock fix (already in the story pack's text
 Nik's decisions: on-screen words short and plain ("the hints are a bit ai"), longer hints OK in the tutorial; searched places never refill in a journey; finish the whole first map (tent to farmhouse) before forks in the road; then a packaged Windows version for friends (cards as good as Nik's), keeping the Assetto engine sound.
 Repo github.com/nicklearse101-creator/DeadRoad is for notes and issues ONLY: never push the project, assets or SoundPrivate there; sign comments "From: Claude".
 NEXT = Nik's feedback on version 2; real models for blocks and white boxes (model packs in the shared folder dead_road/for_pc); dress 900 m to 8.1 km; 4K driving fps; move Content into the real project.
+
+**24 Dec 2026, 20:30: VERSION 3 posted.** `D:\Claude\DeadRoad_Play` = whole first map (8.5 km), arms with corrected fingers, torch, hour-long day. Title 33 fps at 4K. Local commit e2d0377 (never pushed). Save/Continue and crash tests repeated after it: pass.
+After it, in the test copy (`D:\ClaudeData\tmp\deadroad\proj`, scripts beside it): Nova looks pack (dirt, rust, dents; backup of the car in `old\nova_before_looks`), then bump starting (`in\bump`), loading pictures (loading1-3 random, loading4 kept for Scotland), garage posters, move into the real project, friends' packaged version.
+Story decisions: the Nova was given to the player, who doesn't know that; the cabin is at Ullapool; the car stays steel blue.
+Lesson: after `ue_landscape.py` always run `ue_map_look.py` then `ue_sharp_ground.py`; run `epic.sh` after closing the test editor (it shares Nik's editor quality settings).
+
+**25 Dec 2026, 04:45: VERSION 4 posted** (1440p, about 58 fps on the title; dynamic sharpness). In it: garage v3, gearbox, tent and car sleeping, bump start, Nova dirt and dents, new weathers, grassier fields. Local commit "Version 4".
+Nik's wishes: AAA look and smooth play; 1440p not 4K; look only a few months empty (hotel, barn, rail bridge, farmhouse stay derelict); real mpg; don't use the professional-3d-modelling skill; approved ambientCG scans and the free Fab European Ash pack (test on one stretch in a separate copy).
+Next: tent to garage at top quality: v3 cars, search and roadside props (for_pc zips), signs_light packs, unused Fab scans (mossy walls, fallen leaves, ivy, wheat grass, fence posts), garages_v4 has a separate door and teal bands Nik has not approved. File transfers from the shared folder can take 3.5 min per 11 MB.
