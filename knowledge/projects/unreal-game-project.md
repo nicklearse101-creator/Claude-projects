@@ -78,3 +78,6 @@ Open: search Dunnock's by hand and its door, old save test, tree ivy (needs trun
 Rule learnt: run `nik.sh` before EVERY Unreal job, not once per batch; on 25 Dec my jobs overlapped Nik's session 20:30 to 20:44.
 Test traps: the test driver dies of thirst after about 8 minutes (Phase 5), which looks like a car fault; settings like the gearbox can only be changed through the menu (`gearset.py`).
 Next: houses v3 + `placements_cottages.csv`, then village, derelict (hotel, church, bridges, farmhouse); driving speed after the planting is not measured.
+
+**26 Dec 2026, 05:25: VERSION 7 in DeadRoad_Play and posted** (new village, hotel, farmhouse, barn, well, rail bridge; furniture at search spots; name signs; brighter dim rooms; no bare mud). Version 6 kept in `D:\ClaudeData\tmp\deadroad\play_v6`. Driving 13.8 ms country, 12.7 ms village (graphics time); title 59 to 60 fps.
+Next: loading pictures, tree ivy, church / stone bridge popping check, petrol use on hills (21 to 23 mpg measured at 31 to 36 mph over short runs), Grok's buildings when fixed, move into the real project, friends' version.
