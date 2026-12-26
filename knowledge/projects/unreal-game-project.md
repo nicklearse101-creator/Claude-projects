@@ -73,3 +73,8 @@ Next: tent to garage at top quality: v3 cars, search and roadside props (for_pc 
 **25 Dec 2026, 19:05: VERSION 5 posted.** Ash trees, thick grass to 1.25 km, hawthorn hedges, Dunnock's Garage at 7,380 m, softened verges, solid road, Nanite Nova. Local commit 6c69ef3. Nik: a steady 60 fps is the target, 58 to 59 on the title is tolerable, extra detail only if 60 holds.
 Map source is now `in\map5` (map3 + softened verges); full rebuild = `v6.sh`, then `ue_road_solid.py`, `ue_dull_leaves.py`, `ue_nova_nanite.py`.
 Open: search Dunnock's by hand and its door, old save test, tree ivy (needs trunk widths), clutch and mpg tests, cottage swaps (houses v3), poster materials, loading pictures, move into the real project, friends' version (the ash trees need r.Nanite.Foliage and an editor-only plugin's material: copy it into /Game first).
+
+**25 Dec 2026, 23:15: VERSION 6 posted** (whole-road grass and ash, F doors in `SourceArt/Doors`, teal Tolley's, all signs_light packs, second hedge pack). Local commit af49da0. Version 5 kept in `D:\ClaudeData\tmp\deadroad\play_v5`; red Tolley's in `old\SM_PetrolStation_red_v3.uasset`. The teal was the coordinator's call, not Nik's.
+Rule learnt: run `nik.sh` before EVERY Unreal job, not once per batch; on 25 Dec my jobs overlapped Nik's session 20:30 to 20:44.
+Test traps: the test driver dies of thirst after about 8 minutes (Phase 5), which looks like a car fault; settings like the gearbox can only be changed through the menu (`gearset.py`).
+Next: houses v3 + `placements_cottages.csv`, then village, derelict (hotel, church, bridges, farmhouse); driving speed after the planting is not measured.
