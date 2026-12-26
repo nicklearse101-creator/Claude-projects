@@ -81,3 +81,5 @@ Next: houses v3 + `placements_cottages.csv`, then village, derelict (hotel, chur
 
 **26 Dec 2026, 05:25: VERSION 7 in DeadRoad_Play and posted** (new village, hotel, farmhouse, barn, well, rail bridge; furniture at search spots; name signs; brighter dim rooms; no bare mud). Version 6 kept in `D:\ClaudeData\tmp\deadroad\play_v6`. Driving 13.8 ms country, 12.7 ms village (graphics time); title 59 to 60 fps.
 Next: loading pictures, tree ivy, church / stone bridge popping check, petrol use on hills (21 to 23 mpg measured at 31 to 36 mph over short runs), Grok's buildings when fixed, move into the real project, friends' version.
+
+**26 Dec 2026, 08:30:** ivy on trunks, loading slideshow (startup movie), petrol checked (36 mpg at a steady 38 mph). The whole game is now in the REAL project `D:\Claude\DeadRoad` (committed, never pushed; Fab packs are ignored by git; files are hard links to the test copy, KV_Foliage and Scene_RoadsideConstruction left out as unused). Old config in `D:\ClaudeData\tmp\deadroad\old\real_before_move`. Next: friends' version (package, no Unreal needed).
