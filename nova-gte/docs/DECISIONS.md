@@ -1025,3 +1025,49 @@ the BA tail lamps and the FIA rear overhang.
 
 **Still estimates:** the spoiler's y (it projects above the car in the anglia rear photo), the C-pillar above the
 belt (lands ~3 cm inside the quarter's edge in cAR), the windscreen header height (GA 1.29 vs BA 1.269).
+
+## 2026-12-22 (22) - v4: the complete car, built from analytic surfaces fitted to the photos
+Nik asked for the whole car (interior, engine, opening doors, bonnet and boot) with a free choice of tools. Built in
+`tools/nova4/` instead of continuing the FreeCAD line network: each body surface is a smooth function fitted to the
+photo cameras (`shape.py`), panels are clipped to the shut lines with true normals (`kit.py`), so there is no mesh
+smoothing and no faceting. The FreeCAD work and the numpy shell are untouched. Full notes: `docs/NOVA_V4.md`.
+- Engine bay is placed with a camera solved from body points in photo redgte_29 (`ecam.py`).
+- Front corner re-read from photo cCF: the bonnet lip rolls over 85 mm in the middle but about 26 mm at the lamp, and
+  the shut line curls inboard as it drops. The wing and its nose are one surface, no seam.
+- Dash: the raised hood spans x -.356..+.129 only; wheel centre x -.247, seats +-.290 (photo c20).
+- Known conflicts, photo kept over figure: quarter ridge 1555 v 1535 mm, mirrors 1670 v 1725 mm.
+
+## 2026-12-23 (23) - v4 interior and exterior matched to auction photos
+Sources and links are in `docs/NOVA_V4.md`. One car (white F240 DAV) decides shapes; the red F400 PTF confirms.
+- **Cameras**: eight outside photos solved together. Body width at the axles, wheels and rear bumper re-measured from them.
+- **Interior**: rebuilt from the cabin photos. Sunroof moved about 13-15 cm back. Rear belts hang from the pillar, not the glass.
+- **Roof and pillar** are one piece; the wavy tailgate joint came from rows crossing the edge, not from the surface.
+- **Wing lip** level with the indicator; **indicator outer edge** straight (within 0.2 mm); **bonnet crease** dead straight,
+  x = .3925+.155(y+1.60), solved from x02, x05 and x06. An inward curl seen in two photos was wrong and was removed.
+- **Rear glass** solved from x03, x04, x08 (about 1.5 px).
+- **Side windows** (Nik: "the lines look a bit wrong"): the door's black band was a wedge, 11 mm at the front and 23 mm at the
+  back, and the rear window had no raised trim. Lines re-read on photos flattened onto the body side (x01, x03, x05, x06, x08).
+  Now an even 9 mm raised trim, two-bead seal, glass 12 mm deep, and a belt strip 11 mm tall.
+- **Tailgate joint at the pillar**: the gap grew from 2 mm at the bottom to nearly 5 mm at the top because the edge was inset in
+  surface units; now inset in millimetres, about 2.4 mm clear all the way. Top 5 cm moved up to 3 mm forward (mean of x01, x03, x08).
+- **Bonnet hinges** measured from photo wb_30 (its camera solved on 14 body points, `x30`): opens 54.3 degrees about y -.726, z .892
+  (was a guessed 56 about -.800, .905); swan-neck arms, prop rod, scuttle tabs and the end of the bulkhead seal read from the same photo.
+  Hole beside the hinge closed; felt behind the dash instead of bare paint.
+- **Interior mirror** was 13 cm too far forward and turned to the passenger. Triangulated from x02, x03, x08: (-.010, -.199, 1.207).
+- **Hinges**: door pins at y -.654, tailgate axis 24 mm up and 4 mm back, so nothing cuts through while opening (ESTIMATE).
+- **Underside**: seat feet, trims, chassis rails, silencer and tank showed below the sill. Three cars show nothing there, so they
+  are tucked up. The tank is therefore shallower than a real one (ESTIMATE).
+- **Filler**: dish 127 mm, cap about 107 mm (aca_08), cap face about 10 mm down (x08).
+- Conflicts kept, photo over figure: rear ridge 1548 v 1535 mm, mirrors 1701 v 1725 mm.
+
+## 2026-12-23 (24) - nothing inside-out or see-through before the AC export
+- Second skins are made by the build (`backing.py`) from a scan of what can be seen, instead of doubling every sheet: that cost 1.39 M triangles, this
+  costs 0.42 M. A spot only counts when the next proper surface is more than 3 mm further on, because that is what shows as a hole in the game.
+- Skins are 0.4 mm behind the front, so they cannot poke through thin parts. Twisted faces are split along the same diagonal on both sides.
+- The turned-back flap of the door frame is on the rear edge only, as its comment always said; along the top it hung into the window.
+- The wheel gets a plain back plate (ESTIMATE) rather than a copy of its detailed face, and is backed once before it is placed four times.
+- The web viewer now draws fronts only, like the game, so it shows any hole that is left.
+
+## 2026-12-28 (25) - v4 into Assetto Corsa as v5.1
+See `docs/AC_V5.md`. The 27 Dec export was replaced, not patched: it came from a reduced copy of the model with flat colours. New exporter works from plain arrays, so only the dump, shading and distance models need Blender.
+Nik asked for realistic damage ("not hit a wall at 10mph and the bumper falls off"): thresholds go by speed lost, bumpers loosen above 30 mph and hang from 45.
