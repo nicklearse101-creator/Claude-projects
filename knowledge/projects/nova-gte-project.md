@@ -8,7 +8,7 @@ metadata:
   modified: 2026-10-26T23:48:22.661Z
 ---
 
-## STATUS 28 Dec 2026: v5.2 LIVE IN AC, 8 colours (read docs/AC_V5.md in D:/Claude/vauxhall_nova_gte_1989 first)
+## STATUS 28 Dec 2026: v5.3 LIVE IN AC, 8 colours each with its own number plate; Nik likes the colours; keep the griffin badge picked in CM (read docs/AC_V5.md in D:/Claude/vauxhall_nova_gte_1989 first)
 Exported straight from nova_v4.blend with tools/nova4/ac (run.sh). GPT's 27 Dec export was replaced; old versions are in D:/Claude/car_archive. Doors/bonnet/tailgate (Extra A-D or the Nova Controls app), wipers, dials,
 lamps, glass, LODs, rear axle and torque fixed, script-driven crash damage. **Waiting for Nik's verdict on the drive and the look.** Open: sound is borrowed, gear lever static, two-car hits and online untested.
 Nik on damage: realistic, "not hit a wall at 10mph and the bumper falls off" - it goes by speed lost in the hit.

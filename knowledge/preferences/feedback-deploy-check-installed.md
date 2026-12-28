@@ -21,3 +21,5 @@ say so plainly and own it.
 22 Nov 2026 (Escort v39): 2 min after install, CM (still holding v38 open) saved over the kn5 with Nik's wheel-node move.
 After installing a model, re-check the installed md5 a few minutes later / when Nik says "nothing changed", and diff the
 CM save against what was installed (kn5_compare) to keep his edits.
+
+28 Dec 2026: compare staged and installed with `diff -rq`, not by file date. A badge picked in Content Manager carried a 2022 date and a date check missed it.

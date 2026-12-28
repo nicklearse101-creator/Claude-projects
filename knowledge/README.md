@@ -33,7 +33,7 @@ Other confirmed write-ups in this repo: `tools/ac-wiper/` (wiper report + proven
 - [Sunbeam ideas reminder](projects/sunbeam-ideas-reminder.md) — REMIND NIK 2026-09-29: spare wheel, pedals, engine bay, shift light, belts, track width
 - [Screenshots: one per finished section](preferences/feedback-screenshots-one-per-section.md) — Nik wants one final image per section, not progress shots (2026-10-06)
 - [Blender skills (cc-blender-skill)](pc-setup/blender-skills-cc-blender-skill.md) — 6 skills in ~/.claude/skills (2026-10-12); call mcp__blender__* (not configured); world-reset default clashes with car blends
-- [Nova GTE project](projects/nova-gte-project.md) — vauxhall_nova_gte_1989 AC car; 28 Dec 2026: v5.2 LIVE in AC with 8 colours (exported from nova_v4.blend by tools/nova4/ac, crash damage, wipers, fixed rear axle/torque), notes docs/AC_V5.md; NEXT = Nik's verdict after driving
+- [Nova GTE project](projects/nova-gte-project.md) — vauxhall_nova_gte_1989 AC car; 28 Dec 2026: v5.3 LIVE in AC with 8 colours + own plates (exported from nova_v4.blend by tools/nova4/ac, crash damage, wipers, fixed rear axle/torque), notes docs/AC_V5.md; NEXT = Nik's verdict after driving
 - [Meshy MCP setup](pc-setup/meshy-mcp-setup.md) — user-scope server, key in settings.json env via Nik's own script, bundled claude.exe path (2026-10-13)
 - [Tripo CLI setup](pc-setup/tripo-cli-setup.md) — npm tripo-cli 0.6.1, Nik logs in with `tripo.cmd login`, ask before spending credits (2026-10-13)
 - [Deploy: archive installed car first](preferences/feedback-deploy-check-installed.md) — never rmtree an installed car blind; Nik edits in CM between deploys (lost a Nova data change 12 Oct)
