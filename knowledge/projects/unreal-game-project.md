@@ -92,3 +92,5 @@ Next: loading pictures, tree ivy, church / stone bridge popping check, petrol us
 
 **29 Dec 2026, 15:20:** old snapshots deleted with Nik's yes (play_v5 to v13, play_before*, master_pre*, old ckpt_* except ckpt_allpacks, inn_test, Shots28, P1_79,
 friends_26dec, Codex Lab and Merge, DeadRoad_BACKUP_2026-12-23). Restore points left: `play_v14`, `old\ckpt_allpacks`, git. See [[pc-drive-space]].
+
+**29 Dec 2026 22:00:** stopped for the usage limit. Playable game = test copy (Equip, louder voices, no grass shadows, brakes 1150/650, fog/rain light, running drops). Next: OneArms, FireFuel, Coat packs. Read `D:/Claude/Handoff/WHERE_CLAUDE_STOPPED.md` first, including what GPT/Grok/Nik added at the bottom since.
