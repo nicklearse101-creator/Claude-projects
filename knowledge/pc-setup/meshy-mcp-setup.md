@@ -20,5 +20,4 @@ metadata:
   2026-11-30: it moved to `%LOCALAPPDATA%\Claude-Data\claude_pzs8sxrjxfjjc\claude-code\2.1.330\<hash>\claude.exe`.
 
 - 2026-12-29: `D:\Claude\_tools\claude-cli\claude.cmd` = launcher that always finds the app's newest claude.exe (folder name changes with each
-  update); use it for any command-line claude call. The Remember plugin uses it through REMEMBER_CLAUDE_BIN in ~/.claude/settings.json env
-  (it had never saved: no `claude` on PATH). It also needs its own login (`claude.cmd auth login`, Nik does it); check with `claude.cmd auth status`.
+  update); use it for command-line claude calls. It is not logged in (the app keeps its own login to itself), so `claude -p` fails until Nik logs in.
