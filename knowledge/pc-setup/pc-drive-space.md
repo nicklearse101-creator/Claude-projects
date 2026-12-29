@@ -20,3 +20,9 @@ Related: [[talbot-sunbeam-lotus-ac-mod]].
 it and send new plugin data there; .claude is outside AppData so the junction resolves). Old copy left as
 `plugins\data_BACKUP_before_move_to_D` (832 KB) until Nik says to delete it. The bigger plugin folders on C: are
 `plugins\cache` (47 MB) and `plugins\marketplaces` (15 MB) - not moved.
+
+**29 Dec 2026 clear-up (Nik's yes):** D: went from 18 to 100 GB free.
+Paths: `D:\Claude\reports\d-drive-cleanup-2026-12-29\` (DELETE_LIST.csv, deleted_log.txt, and the scan scripts: `fr.py` gives the space REALLY freed).
+Dead Road folders share files by hard links, so Windows' folder sizes there are far too big. Nik chose to KEEP the AE86 replica build stages
+(`D:\ClaudeData\tmp` bumper, tailseam, flare, hatch2, hatch3; 3.5 GB): do not offer them again.
+Related: [[unreal-game-project]], [[escort-mk2-dtm-project]], [[nova-gte-project]].

@@ -612,3 +612,5 @@ SHOW_CLICKS=2 = saved as clicks from MIN; springs/preload/camber SHOW_CLICKS=0 =
 
 - 2026-11-07: Nik renamed the BACKUP v6 folder to talbot_sunbeam_lotus_81_Rally -> AC 'packed data can't be read' (data.acd is keyed to the folder name; decoder test: opens as ..._works_backup_v6). Renamed back at Nik's choice. Renaming a car needs data.acd re-packed for the new name (no packer tool yet; CM can unpack/pack). Horn attempt reverted, no horn.
 - 2026-11-07 (later): horn re-added after folder rename-back: one line in sfx\GUIDs.txt mapping E30 horn {985af071-...} to event:/cars/talbot_sunbeam_lotus_81_works_backup_v6/horn; backup sfx\GUIDs_BACKUP_before_horn_2026-11-07.txt.
+
+Left in AC: backup_v6 (the main car) and lhd_stock. `archive/` keeps only replaced_20260930_005446, the v6 models and v0.3. See [[pc-drive-space]].

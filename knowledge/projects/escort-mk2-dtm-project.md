@@ -161,3 +161,6 @@ FLAMES: CSP particle flames (built-in AND ac.Particles.Flame from a running car 
 do - cause unknown. Working fix = mesh flames KK_flame_L/R1..3 (inactive dummies in kn5, emissive alpha texture) flickered by
 extension/exhaust_flames.lua via findNodes():setVisible. kn5_def prop layout = [name, float, vec2(2), vec3(3), vec4(4)] -
 ksEmissive colour goes in p[4:7], not p[1:4]. Both [EXHAUST_FLAMES] blocks renamed _OFF_TEST. History: docs/V37_KADETT_KIT.md.
+
+**29 Dec 2026:** installed backups pre_rally, v19, v21 to v24 deleted with Nik's yes; v20 (model source for escort_scene) and v25 kept. Exports kept:
+staging_v52 and staging_15 (= the two live cars). Blends kept: escort15_v16/v17, escort16_v4, v50, v51, v52, v37 kit 0 and 1, v27, v27 v36f, before NICK3 split, aero. See [[pc-drive-space]].
