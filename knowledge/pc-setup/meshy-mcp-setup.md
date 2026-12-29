@@ -18,3 +18,7 @@ metadata:
 - No `claude` on PATH here: the desktop app's CLI is `%APPDATA%\Claude\claude-code\<version>\<hash>\claude.exe`
   (2.1.295 on 2026-10-13); use it for `claude mcp add-json --scope user ...` / `mcp get` / `mcp remove`.
   2026-11-30: it moved to `%LOCALAPPDATA%\Claude-Data\claude_pzs8sxrjxfjjc\claude-code\2.1.330\<hash>\claude.exe`.
+
+- 2026-12-29: `D:\Claude\_tools\claude-cli\claude.cmd` = launcher that always finds the app's newest claude.exe (folder name changes with each
+  update); use it for any command-line claude call. The Remember plugin uses it through REMEMBER_CLAUDE_BIN in ~/.claude/settings.json env
+  (it had never saved: no `claude` on PATH). It also needs its own login (`claude.cmd auth login`, Nik does it); check with `claude.cmd auth status`.
