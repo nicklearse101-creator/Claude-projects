@@ -8,8 +8,7 @@ metadata:
   modified: 2026-10-26T23:48:22.661Z
 ---
 
-## RESUME HERE (28 Dec 21:10): v5.5 half done, read docs/HANDOVER_v55.md in the project; work saved on its git branch wip-v5.5. Installed car is still v5.4.
-## STATUS 28 Dec 2026: v5.4 LIVE IN AC (engine underside, lamps, brochure torque curve, wipers inside, driver pose); 8 colours with own plates; keep Nik's griffin badge AND his AE86 sound (read docs/AC_V5.md in D:/Claude/vauxhall_nova_gte_1989 first)
+## STATUS 29 Dec 2026: v5.5 LIVE IN AC (2.09 M triangles, steady oil gauge, clean headlamps and dials; v5.4: (engine underside, lamps, brochure torque curve, wipers inside, driver pose); 8 colours with own plates; keep Nik's griffin badge AND his AE86 sound (read docs/AC_V5.md in D:/Claude/vauxhall_nova_gte_1989 first)
 Exported straight from nova_v4.blend with tools/nova4/ac (run.sh). GPT's 27 Dec export was replaced; old versions are in D:/Claude/car_archive. Doors/bonnet/tailgate (Extra A-D or the Nova Controls app), wipers, dials,
 lamps, glass, LODs, rear axle and torque fixed, script-driven crash damage. **Waiting for Nik's verdict on the drive and the look.** Open: sound is borrowed, gear lever static, two-car hits and online untested.
 Nik on damage: realistic, "not hit a wall at 10mph and the bumper falls off" - it goes by speed lost in the hit.
