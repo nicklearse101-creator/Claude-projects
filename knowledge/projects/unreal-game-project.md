@@ -88,7 +88,7 @@ Next: loading pictures, tree ivy, church / stone bridge popping check, petrol us
 
 **28 Dec 2026:** Nik says the compiler is installed and there is already a share copy of the game (not made by me, unchecked). GPT and Grok have since changed `D:\Claude\DeadRoad_Play` directly: NEVER copy the main project or test copy over it without first comparing, or their work is lost. Nik reports blurry driving is back (looked into in another project thread). Still open from 26 Dec: overexposed rain sky, rucksack needs its own storage with space shown.
 
-**29 Dec 2026, 14:20:** the full version (weapons, mirrors, wet and cold, voice, wet look, fuller grass) is in DeadRoad_Play since 13:13; live state and next steps are in `D:\ClaudeData\tmp\deadroad\STATE.md` (read it first). Nik wants graphics at full quality whatever the fps. Weather look: the darker midday rain (Nik, 28 Dec). Old saves do not matter to Nik.
+**29 Dec 2026, 18:35:** the version with real grass, field gates, furnished homes, new screens, map, shelter and rabbits is in DeadRoad_Play since 18:30; live state, traps and next steps are in `D:\ClaudeData\tmp\deadroad\STATE.md` (read it first). Nik wants graphics at full quality whatever the fps. Weather look: the darker midday rain (Nik, 28 Dec). Old saves do not matter to Nik. The remember plugin was turned off on 29 Dec (it very likely caused 10 minute freezes); leave it off.
 
 **29 Dec 2026, 15:20:** old snapshots deleted with Nik's yes (play_v5 to v13, play_before*, master_pre*, old ckpt_* except ckpt_allpacks, inn_test, Shots28, P1_79,
 friends_26dec, Codex Lab and Merge, DeadRoad_BACKUP_2026-12-23). Restore points left: `play_v14`, `old\ckpt_allpacks`, git. See [[pc-drive-space]].
